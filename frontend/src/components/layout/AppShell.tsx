@@ -7,7 +7,6 @@ import {
   Bell,
   Clock,
   Database,
-  FlaskConical,
   GitBranch,
   History,
   LayoutDashboard,
@@ -17,7 +16,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
-  Settings,
   User,
   X,
 } from 'lucide-react';
@@ -57,7 +55,6 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Research',
     items: [
-      { to: '/evaluation', label: 'Evaluation Lab', icon: FlaskConical },
       { to: '/experiments', label: 'Experiments', icon: History },
     ],
   },
@@ -65,7 +62,6 @@ const NAV_GROUPS: NavGroup[] = [
     label: 'System',
     items: [
       { to: '/sources', label: 'Sources', icon: Database },
-      { to: '/settings', label: 'Settings', icon: Settings },
     ],
   },
 ];
@@ -85,10 +81,8 @@ const ROUTE_TITLES: Record<string, string> = {
   '/decisions': 'CKE Decision Center',
   '/conflicts': 'Conflict Observatory',
   '/timeline': 'Temporal Explorer',
-  '/evaluation': 'Evaluation Lab',
   '/experiments': 'Experiments',
   '/sources': 'Sources',
-  '/settings': 'Settings',
 };
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -111,20 +105,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     staleTime: 30_000,
   });
 
-  const { data: settingsData } = useQuery({
-    queryKey: ['settings'],
-    queryFn: ({ signal }) => mnemoApi.getSettings(signal),
-    staleTime: 60_000,
-  });
-
   const services = healthData?.services || [];
   const apiService = services.find((s) => s.id === 'fastapi');
   const neo4jService = services.find((s) => s.id === 'neo4j');
   const unreadCount = notifications.filter((n) => !n.read).length;
 
-  const currentWorkspace = settingsData?.settings.general.workspaceName || 'Aurora Cognitive Research';
-  const currentOperator = settingsData?.settings.security.currentOperator || 'Dr. Mei-Ling Chen';
-  const operatorRole = settingsData?.settings.security.operatorRole || 'Research Lead';
+  const currentWorkspace = 'MNEMO v2 Cognitive Lab';
+  const currentOperator = 'Research Lead';
+  const operatorRole = 'Cognitive Memory Engine';
   const pageTitle = ROUTE_TITLES[location.pathname] || 'Workspace';
 
   const overallHealth = apiService?.status === 'online' && neo4jService?.status === 'online'
@@ -262,8 +250,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           ) : (
             <button
               type="button"
-              onClick={() => navigate('/settings')}
-              aria-label="Inspect system settings and connections"
+              onClick={() => navigate('/overview')}
+              aria-label="Inspect system overview and connections"
               className="w-full flex justify-center py-1 text-[#626B78] hover:text-[#171A22]"
             >
               <Activity className="w-4 h-4" />
@@ -366,16 +354,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               <kbd className="hidden md:inline font-mono text-[10px] text-[#929AA6] pl-2">⌘K</kbd>
             </button>
 
-            {/* System Health Quick Link */}
-            <button
-              type="button"
-              onClick={() => navigate('/settings')}
-              aria-label="View system health and backend connections"
-              className="hidden md:flex items-center gap-2 px-2.5 py-1.5 text-xs border border-[#E6E9EF] rounded-md bg-white hover:bg-[#F7F8FA] transition-colors whitespace-nowrap"
+            {/* System Health Quick Indicator */}
+            <div
+              className="hidden md:flex items-center gap-2 px-2.5 py-1.5 text-xs border border-[#E6E9EF] rounded-md bg-white whitespace-nowrap"
             >
               <span className="text-[#929AA6]">System:</span>
               <ServiceStatusLabel status={overallHealth} compact />
-            </button>
+            </div>
 
             {/* Notifications */}
             <div className="relative">
@@ -459,16 +444,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                     <p className="text-[11px] text-[#626B78]">{operatorRole}</p>
                     <p className="text-[11px] font-mono text-[#929AA6] mt-0.5">{currentWorkspace}</p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProfileOpen(false);
-                      navigate('/settings');
-                    }}
-                    className="w-full text-left px-3.5 py-2 text-xs text-[#171A22] hover:bg-[#F7F8FA]"
-                  >
-                    Workspace &amp; Policy Settings
-                  </button>
                   <button
                     type="button"
                     onClick={() => {

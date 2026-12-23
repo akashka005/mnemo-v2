@@ -25,17 +25,11 @@ const TimelinePage = lazy(() =>
 const PlaygroundPage = lazy(() =>
   import('./features/playground/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage }))
 );
-const EvaluationPage = lazy(() =>
-  import('./features/evaluation/EvaluationPage').then((m) => ({ default: m.EvaluationPage }))
-);
 const ExperimentsPage = lazy(() =>
   import('./features/experiments/ExperimentsPage').then((m) => ({ default: m.ExperimentsPage }))
 );
 const SourcesPage = lazy(() =>
   import('./features/sources/SourcesPage').then((m) => ({ default: m.SourcesPage }))
-);
-const SettingsPage = lazy(() =>
-  import('./features/settings/SettingsPage').then((m) => ({ default: m.SettingsPage }))
 );
 
 const queryClient = new QueryClient({
@@ -63,10 +57,8 @@ export default function App() {
                 <Route path="/conflicts" element={<ConflictsPage />} />
                 <Route path="/timeline" element={<TimelinePage />} />
                 <Route path="/playground" element={<PlaygroundPage />} />
-                <Route path="/evaluation" element={<EvaluationPage />} />
                 <Route path="/experiments" element={<ExperimentsPage />} />
                 <Route path="/sources" element={<SourcesPage />} />
-                <Route path="/settings" element={<SettingsPage />} />
                 <Route path="*" element={<Navigate to="/overview" replace />} />
               </Routes>
             </Suspense>

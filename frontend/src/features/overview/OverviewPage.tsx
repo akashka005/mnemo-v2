@@ -10,7 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpRight, FlaskConical, Network, Plus } from 'lucide-react';
+import { ArrowUpRight, Network, Plus } from 'lucide-react';
 import { mnemoApi } from '../../services/apiClient';
 import { useUiStore } from '../../stores/uiStore';
 import { CKE_META, formatUtcTimestamp } from '../../utils/format';
@@ -53,14 +53,6 @@ export function OverviewPage() {
             >
               <Network className="w-3.5 h-3.5 text-[#626B78]" />
               Explore graph
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/evaluation')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#171A22] bg-white border border-[#E6E9EF] rounded-md hover:bg-[#F7F8FA] transition-colors whitespace-nowrap shrink-0"
-            >
-              <FlaskConical className="w-3.5 h-3.5 text-[#626B78]" />
-              Run evaluation
             </button>
             <button
               type="button"

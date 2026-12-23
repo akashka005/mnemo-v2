@@ -262,29 +262,6 @@ export interface PlaygroundQueryResult {
   }>;
 }
 
-export interface BenchmarkBaselineRow {
-  system: string;
-  answerAccuracy: number;
-  ckeAccuracy: number | null;
-  staleFactErrorRate: number;
-  temporalRetrievalAccuracy: number;
-  conflictResolutionAccuracy: number | null;
-  memoryConsistency: number;
-  updateLatencyMs: number;
-  tokenCostUsdPer1k: number;
-  runtimeSec: number;
-}
-
-export interface AblationRow {
-  configuration: string;
-  disabledModule: string;
-  answerAccuracy: number;
-  staleFactErrorRate: number;
-  temporalRetrievalAccuracy: number;
-  memoryConsistency: number;
-  deltaFromFullMnemo: number;
-}
-
 export interface ExperimentRun {
   id: string;
   name: string;
@@ -315,64 +292,6 @@ export interface ExperimentRun {
     tokenCostUsd: number;
   } | null;
   isDemonstrationFixture: boolean;
-}
-
-export interface EvaluationResponse {
-  dataMode: 'live' | 'demonstration';
-  isDemonstrationFixture: boolean;
-  fixtureNotice: string;
-  dataset: string;
-  baselines: BenchmarkBaselineRow[];
-  ablations: AblationRow[];
-  runs: ExperimentRun[];
-}
-
-export interface MnemoSettings {
-  general: {
-    workspaceName: string;
-    researchGroup: string;
-    timezone: string;
-    defaultTimeAxis: 'valid' | 'transaction';
-    apiBaseUrl: string;
-  };
-  llmProvider: {
-    provider: string;
-    model: string;
-    temperature: number;
-    maxTokens: number;
-    apiKeyConfigured: boolean;
-    health: ServiceStatus;
-  };
-  embeddings: {
-    provider: string;
-    model: string;
-    dimensions: number;
-    normalizeVectors: boolean;
-    health: ServiceStatus;
-  };
-  neo4j: {
-    connectionStatus: ServiceStatus;
-    databaseName: string;
-    maxSubgraphNodes: number;
-    indexMode: 'vector_and_fulltext' | 'fulltext_only';
-    uriConfigured: boolean;
-  };
-  memoryPolicies: {
-    noveltySimilarityCeiling: number;
-    reinforcementSimilarityFloor: number;
-    supersessionConfidenceDelta: number;
-    conflictContradictionThreshold: number;
-    quarantineContestedFacts: boolean;
-    retentionDays: number;
-    requireRationaleOnResolution: boolean;
-  };
-  security: {
-    authMode: 'local_research_session' | 'bearer_token' | 'oidc';
-    currentOperator: string;
-    operatorRole: 'Research Lead' | 'Memory Auditor' | 'Read-Only Observer';
-    sessionTimeoutMinutes: number;
-    auditMutations: boolean;
-  };
 }
 
 export interface SearchResultItem {

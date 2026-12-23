@@ -3,11 +3,9 @@ import type {
   ConflictItem,
   ConflictResolutionAction,
   EntityNode,
-  EvaluationResponse,
   ExperimentRun,
   FactRecord,
   GraphResponse,
-  MnemoSettings,
   OverviewResponse,
   PlaygroundQueryResult,
   SearchResultItem,
@@ -182,11 +180,6 @@ export const mnemoApi = {
       body: JSON.stringify(payload),
     }),
 
-  getEvaluation: (dataset: string, signal?: AbortSignal) =>
-    requestJson<EvaluationResponse>(`/evaluation?dataset=${encodeURIComponent(dataset)}`, {
-      signal,
-    }),
-
   getExperiments: (signal?: AbortSignal) =>
     requestJson<{
       dataMode: 'live' | 'demonstration';
@@ -230,17 +223,6 @@ export const mnemoApi = {
       createdConflicts: ConflictItem[];
     }>('/sources/ingest', {
       method: 'POST',
-      body: JSON.stringify(payload),
-    }),
-
-  getSettings: (signal?: AbortSignal) =>
-    requestJson<{ dataMode: 'live' | 'demonstration'; settings: MnemoSettings }>('/settings', {
-      signal,
-    }),
-
-  updateSettings: (payload: Partial<MnemoSettings>) =>
-    requestJson<{ settings: MnemoSettings }>('/settings', {
-      method: 'PATCH',
       body: JSON.stringify(payload),
     }),
 
