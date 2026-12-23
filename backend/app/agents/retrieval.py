@@ -1,11 +1,7 @@
-"""Retrieval Agent: resolves query temporal context and executes hybrid retrieval."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from datetime import datetime
 from typing import List, Optional
-
 from app.agents.base import BaseAgent
 from app.core.temporal import ensure_utc, parse_temporal_expression
 from app.retrieval.hybrid import HybridRetriever
@@ -16,8 +12,6 @@ from app.schemas.memory import MemoryQueryRequest, RetrievedFactItem
 
 @dataclass
 class RetrievalResult:
-    """Structured context assembled for the Reasoning Agent."""
-
     effective_as_of: datetime
     supporting_facts: List[RetrievedFactItem]
     unresolved_conflicts: List[ConflictRecord]
@@ -25,8 +19,6 @@ class RetrievalResult:
 
 
 class RetrievalAgent(BaseAgent):
-    """Interprets temporal constraints in queries and retrieves grounded memory context."""
-
     agent_name = "retrieval_agent"
 
     def __init__(self, retriever: HybridRetriever) -> None:

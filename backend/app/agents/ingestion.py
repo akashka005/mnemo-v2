@@ -1,10 +1,6 @@
-"""Ingestion Agent: source identification, normalization, integrity hashing, and prompt-injection checks."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import List, Optional
-
 from app.agents.base import BaseAgent
 from app.exceptions import PromptInjectionDetectedError
 from app.graph.repositories import GraphRepository
@@ -15,8 +11,6 @@ from app.security import compute_content_hash, sanitize_untrusted_content
 
 @dataclass
 class IngestionResult:
-    """Normalized ingestion payload with persisted source provenance."""
-
     source: SourceRecord
     sanitized_content: str
     content_hash: str
@@ -25,8 +19,6 @@ class IngestionResult:
 
 
 class IngestionAgent(BaseAgent):
-    """Processes incoming information, enforces security sanitization, and records Source provenance."""
-
     agent_name = "ingestion_agent"
 
     def __init__(self, repo: GraphRepository, *, reject_on_injection: bool = True) -> None:

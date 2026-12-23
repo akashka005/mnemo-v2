@@ -1,14 +1,10 @@
-"""Base abstractions for MNEMO v2 specialized agents."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass, field
 from typing import Dict
 
 
 @dataclass
 class AgentTokenAccounting:
-    """Tracks LLM token usage across a multi-agent workflow."""
 
     prompt_tokens: int = 0
     completion_tokens: int = 0
@@ -23,9 +19,5 @@ class AgentTokenAccounting:
             "completion_tokens": self.completion_tokens,
             "total_tokens": self.prompt_tokens + self.completion_tokens,
         }
-
-
 class BaseAgent:
-    """Logical base class for specialized MNEMO agents."""
-
     agent_name: str = "base_agent"

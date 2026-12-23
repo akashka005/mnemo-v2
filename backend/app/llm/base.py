@@ -1,10 +1,4 @@
-"""Provider-agnostic LLM interface (v2.md Section 10).
-
-Keeps the CKE engine and agent pipeline decoupled from any specific LLM vendor.
-"""
-
 from __future__ import annotations
-
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Dict, Optional
@@ -12,8 +6,6 @@ from typing import Dict, Optional
 
 @dataclass
 class LLMResponse:
-    """Normalized LLM generation output with token usage tracking."""
-
     content: str
     model: str
     prompt_tokens: int = 0
@@ -27,8 +19,6 @@ class LLMResponse:
 
 
 class LLMProvider(ABC):
-    """Abstract base class for inference adapters (Groq, OpenAI, local Ollama, etc.)."""
-
     @property
     @abstractmethod
     def provider_name(self) -> str:

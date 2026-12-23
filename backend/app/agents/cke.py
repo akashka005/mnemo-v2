@@ -1,10 +1,6 @@
-"""CKE Agent: orchestrates rule-validated Cognitive Knowledge Evolution classification."""
-
 from __future__ import annotations
-
 import json
 from typing import List, Optional
-
 from app.agents.base import AgentTokenAccounting, BaseAgent
 from app.core.cke_engine import CKEDecisionOutput, CKEEngine
 from app.llm.base import LLMProvider
@@ -15,8 +11,6 @@ from app.schemas.source import SourceRecord
 
 
 class CKEAgent(BaseAgent):
-    """Assigns the CKE evolution state using deterministic rules optionally assisted by LLM semantics."""
-
     agent_name = "cke_agent"
 
     def __init__(self, cke_engine: CKEEngine, llm: Optional[LLMProvider] = None) -> None:

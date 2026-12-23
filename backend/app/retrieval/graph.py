@@ -1,10 +1,6 @@
-"""Structured graph retrieval: entity matching, multi-hop traversal, and temporal filtering."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import List, Optional, Tuple
-
 from app.core.cke_engine import lexical_similarity
 from app.core.temporal import is_valid_at
 from app.graph.repositories import GraphRepository
@@ -13,8 +9,6 @@ from app.schemas.fact import FactRecord
 
 
 class GraphRetriever:
-    """Retrieves temporally constrained facts via entity resolution and multi-hop graph traversal."""
-
     def __init__(self, repo: GraphRepository) -> None:
         self.repo = repo
 

@@ -1,7 +1,4 @@
-"""Extraction Agent: extracts structured FactCandidates and temporal cues from text."""
-
 from __future__ import annotations
-
 import json
 import re
 from datetime import datetime
@@ -12,8 +9,6 @@ from app.core.temporal import parse_temporal_expression
 from app.llm.base import LLMProvider
 from app.llm.prompts import EXTRACTION_SYSTEM_PROMPT, build_extraction_prompt
 from app.schemas.fact import FactCandidate
-
-# Deterministic extraction patterns for offline / fallback mode
 EXTRACTION_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
     ("headquartered_in", re.compile(r"^(?P<subj>.+?)\s+is\s+(?:now\s+)?headquartered\s+in\s+(?P<obj>.+)$", re.I)),
     ("located_in", re.compile(r"^(?P<subj>.+?)\s+is\s+(?:now\s+)?located\s+in\s+(?P<obj>.+)$", re.I)),
@@ -34,8 +29,6 @@ TRAILING_TEMPORAL_RE = re.compile(
 
 
 class ExtractionAgent(BaseAgent):
-    """Converts unstructured text into structured FactCandidate objects."""
-
     agent_name = "extraction_agent"
 
     def __init__(self, llm: LLMProvider) -> None:
@@ -158,7 +151,6 @@ class ExtractionAgent(BaseAgent):
                         break
 
             if not matched and len(clean_sentence.split()) >= 3:
-                # Fallback structured assertion preserving full statement
                 words = clean_sentence.split()
                 candidates.append(
                     FactCandidate(

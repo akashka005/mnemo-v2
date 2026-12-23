@@ -1,10 +1,6 @@
-"""Hybrid cognitive retrieval fusing structured graph traversal, vector search, and temporal validity."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Dict, List, Optional, Tuple
-
 from app.core.temporal import is_valid_at, temporal_relevance_score
 from app.graph.repositories import GraphRepository
 from app.retrieval.embeddings import EmbeddingService
@@ -16,8 +12,6 @@ from app.schemas.memory import RetrievedFactItem
 
 
 class HybridRetriever:
-    """Combines graph and vector retrieval with temporal scoring and conflict awareness."""
-
     def __init__(
         self,
         repo: GraphRepository,
@@ -46,8 +40,6 @@ class HybridRetriever:
         include_retired: bool = False,
     ) -> Tuple[List[RetrievedFactItem], List[ConflictRecord]]:
         target_time = as_of or utc_now()
-
-        # When querying a historical timestamp, allow superseded facts that were valid at `as_of`
         historical_query = as_of is not None
         allow_superseded = include_superseded or historical_query
 

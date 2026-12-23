@@ -1,19 +1,12 @@
-"""Vector semantic retrieval over stored cognitive facts."""
-
 from __future__ import annotations
-
 from typing import List, Tuple
-
 from app.core.cke_engine import cosine_similarity, lexical_similarity
 from app.graph.repositories import GraphRepository
 from app.retrieval.embeddings import EmbeddingService
 from app.schemas.common import FactStatus
 from app.schemas.fact import FactRecord
 
-
 class VectorRetriever:
-    """Retrieves semantically similar facts using dense embeddings + lexical overlap smoothing."""
-
     def __init__(self, repo: GraphRepository, embeddings: EmbeddingService) -> None:
         self.repo = repo
         self.embeddings = embeddings

@@ -1,11 +1,7 @@
-"""Stateful multi-agent orchestrator powered by LangGraph (v2.md Section 4 & 10)."""
-
 from __future__ import annotations
-
 import logging
 import time
 from typing import Any, Dict, List, Optional, TypedDict
-
 from app.agents.base import AgentTokenAccounting
 from app.agents.cke import CKEAgent
 from app.agents.evidence import EvidenceAgent
@@ -46,8 +42,6 @@ class IngestPipelineState(TypedDict, total=False):
 
 
 class MemoryOrchestrator:
-    """Coordinates MNEMO's multi-agent ingestion and retrieval-reasoning pipelines."""
-
     def __init__(
         self,
         *,
@@ -72,7 +66,6 @@ class MemoryOrchestrator:
         self._ingest_graph = self._build_langgraph_ingest_pipeline()
 
     def _build_langgraph_ingest_pipeline(self) -> Any:
-        """Compile a LangGraph StateGraph for the ingestion -> extraction -> CKE -> evolution flow."""
         try:
             from langgraph.graph import END, StateGraph
 
@@ -86,7 +79,7 @@ class MemoryOrchestrator:
             graph.add_edge("extract", "evolve_all")
             graph.add_edge("evolve_all", END)
             return graph.compile()
-        except Exception as exc:  # pragma: no cover - fallback if LangGraph unavailable
+        except Exception as exc:
             logger.warning("LangGraph compilation unavailable; using sequential runner: %s", exc)
             return None
 
@@ -117,7 +110,6 @@ class MemoryOrchestrator:
 
         for candidate in state["candidates"]:
             resolution = self.resolution_agent.run(candidate)
-            # Run evidence assessment for auditability
             self.evidence_agent.run(
                 candidate,
                 source,
@@ -147,7 +139,6 @@ class MemoryOrchestrator:
         *,
         ablation: Optional[AblationConfig] = None,
     ) -> MemoryIngestResponse:
-        """Execute the full ingestion -> extraction -> CKE -> evolution pipeline with idempotency."""
         if request.idempotency_key:
             cached = self.repo.get_idempotency_result(request.idempotency_key)
             if cached is not None:
@@ -165,7 +156,7 @@ class MemoryOrchestrator:
 
         if self._ingest_graph is not None:
             final_state = self._ingest_graph.invoke(initial_state)
-        else:  # pragma: no cover
+        else:
             final_state = dict(initial_state)
             final_state.update(self._node_ingest(final_state))
             final_state.update(self._node_extract(final_state))
@@ -195,7 +186,6 @@ class MemoryOrchestrator:
         return response
 
     def query(self, request: MemoryQueryRequest) -> MemoryQueryResponse:
-        """Execute the hybrid retrieval -> grounded reasoning pipeline."""
         start = time.perf_counter()
         tokens = AgentTokenAccounting()
         retrieval = self.retrieval_agent.run(request)

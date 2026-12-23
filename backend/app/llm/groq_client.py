@@ -1,10 +1,6 @@
-"""Groq API LLM adapter with graceful deterministic fallback."""
-
 from __future__ import annotations
-
 import logging
 from typing import Optional
-
 from app.config import Settings
 from app.llm.base import LLMProvider, LLMResponse
 
@@ -12,8 +8,6 @@ logger = logging.getLogger(__name__)
 
 
 class GroqLLMClient(LLMProvider):
-    """Inference adapter backed by Groq API, falling back cleanly when unconfigured."""
-
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
         self._client = None
@@ -25,7 +19,7 @@ class GroqLLMClient(LLMProvider):
                     api_key=settings.groq_api_key,
                     timeout=settings.llm_timeout_seconds,
                 )
-            except Exception as exc:  # pragma: no cover - depends on external SDK/network
+            except Exception as exc:
                 logger.warning("Failed to initialize Groq client; falling back to heuristic mode: %s", exc)
                 self._client = None
 
@@ -67,7 +61,7 @@ class GroqLLMClient(LLMProvider):
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
 
-        try:  # pragma: no cover - live network call
+        try:
             resp = self._client.chat.completions.create(**kwargs)
             content = resp.choices[0].message.content or ""
             usage = getattr(resp, "usage", None)
@@ -78,7 +72,7 @@ class GroqLLMClient(LLMProvider):
                 completion_tokens=getattr(usage, "completion_tokens", 0) or 0,
                 used_fallback=False,
             )
-        except Exception as exc:  # pragma: no cover - live network call
+        except Exception as exc:
             logger.warning("Groq inference call failed; using deterministic fallback: %s", exc)
             return LLMResponse(
                 content="",

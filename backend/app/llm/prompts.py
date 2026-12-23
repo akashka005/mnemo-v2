@@ -1,10 +1,3 @@
-"""Injection-resistant prompt templates for MNEMO v2 agents.
-
-Security invariant (v2.md Section 16):
-Untrusted ingested documents are strictly enclosed in `<untrusted_content>` tags and
-the system prompt explicitly forbids following instructions inside those tags.
-"""
-
 from __future__ import annotations
 
 EXTRACTION_SYSTEM_PROMPT = """You are the MNEMO v2 Knowledge Extraction Agent.

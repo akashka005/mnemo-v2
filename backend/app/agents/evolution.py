@@ -1,9 +1,5 @@
-"""Evolution Agent: executes approved transactional graph mutations and logs immutable events."""
-
 from __future__ import annotations
-
 from typing import Optional
-
 from app.agents.base import BaseAgent
 from app.agents.resolution import ResolutionContext
 from app.core.cke_engine import CKEDecisionOutput
@@ -20,8 +16,6 @@ from app.schemas.timeline import EventRecord
 
 
 class EvolutionAgent(BaseAgent):
-    """Deterministic graph mutation executor with pre/post verification and event logging."""
-
     agent_name = "evolution_agent"
 
     def __init__(self, repo: GraphRepository, quarantine: QuarantineService) -> None:

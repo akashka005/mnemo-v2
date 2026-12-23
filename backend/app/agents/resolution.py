@@ -1,10 +1,6 @@
-"""Resolution Agent: resolves entities and retrieves matching existing facts from memory."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import List, Optional
-
 from app.agents.base import BaseAgent
 from app.graph.repositories import GraphRepository
 from app.retrieval.embeddings import EmbeddingService
@@ -14,8 +10,6 @@ from app.schemas.fact import FactCandidate, FactRecord
 
 @dataclass
 class ResolutionContext:
-    """Resolved graph entities, candidate embedding, and relevant existing facts."""
-
     subject_entity: EntityRecord
     object_entity: Optional[EntityRecord]
     candidate_embedding: List[float]
@@ -23,8 +17,6 @@ class ResolutionContext:
 
 
 class ResolutionAgent(BaseAgent):
-    """Matches incoming fact candidates against existing entities and stored facts."""
-
     agent_name = "resolution_agent"
 
     def __init__(self, repo: GraphRepository, embeddings: EmbeddingService) -> None:
@@ -45,15 +37,11 @@ class ResolutionAgent(BaseAgent):
 
         statement = candidate.render_statement()
         cand_embedding = self.embeddings.embed(statement)
-
-        # Primary lookup: active/contested facts sharing (subject_id, predicate)
         existing = self.repo.find_facts_by_subject_predicate(
             subject_entity.entity_id,
             candidate.predicate,
             include_inactive=False,
         )
-
-        # Secondary lookup: other active facts attached to the same subject entity
         if not existing:
             for fact in self.repo.find_facts_for_entities([subject_entity.entity_id], max_hops=1):
                 if fact.subject_id == subject_entity.entity_id and fact.status.value in ("ACTIVE", "CONTESTED"):

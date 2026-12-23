@@ -1,9 +1,5 @@
-"""Reasoning Agent: synthesizes evidence-grounded answers with explicit conflict disclosure."""
-
 from __future__ import annotations
-
 from typing import List, Optional, Tuple
-
 from app.agents.base import AgentTokenAccounting, BaseAgent
 from app.agents.retrieval import RetrievalResult
 from app.llm.base import LLMProvider
@@ -13,10 +9,7 @@ from app.schemas.memory import MemoryQueryRequest, RetrievedFactItem
 
 
 class ReasoningAgent(BaseAgent):
-    """Generates evidence-grounded responses and refuses to hide contested facts."""
-
     agent_name = "reasoning_agent"
-
     def __init__(self, llm: LLMProvider) -> None:
         self.llm = llm
 
@@ -27,7 +20,6 @@ class ReasoningAgent(BaseAgent):
         *,
         tokens: Optional[AgentTokenAccounting] = None,
     ) -> Tuple[str, float, bool, List[str]]:
-        """Return (answer, confidence, abstention, reasoning_trace)."""
         trace: List[str] = [
             f"Evaluated query as of {retrieval.effective_as_of.isoformat()} "
             f"(temporal_inferred={retrieval.temporal_inferred_from_query}).",
@@ -46,8 +38,6 @@ class ReasoningAgent(BaseAgent):
 
         established = [item for item in retrieval.supporting_facts if not item.is_contested]
         contested = [item for item in retrieval.supporting_facts if item.is_contested]
-
-        # Try LLM-grounded synthesis if available and requested
         if request.use_llm_reasoning and self.llm.is_available:
             evidence_lines = [
                 f"- [{item.fact.fact_id}] ({item.fact.status.value}, conf={item.fact.confidence:.2f}, "
@@ -73,8 +63,6 @@ class ReasoningAgent(BaseAgent):
                 avg_conf = self._aggregate_confidence(established, contested)
                 trace.append(f"Generated grounded answer using LLM model '{resp.model}'.")
                 return resp.content.strip(), avg_conf, False, trace
-
-        # Deterministic evidence-grounded synthesis
         answer_parts: List[str] = []
         if established:
             top = established[:3]

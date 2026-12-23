@@ -1,29 +1,22 @@
-"""Embedding service supporting BGE-small-en-v1.5 (SentenceTransformers) and deterministic hash fallback."""
-
 from __future__ import annotations
-
 import hashlib
 import logging
 import math
 import re
 from typing import List, Optional
-
 from app.config import Settings
-
 logger = logging.getLogger(__name__)
 TOKEN_RE = re.compile(r"[a-z0-9]+")
 
 
 class EmbeddingService:
-    """Generates normalized dense semantic vectors for facts and queries."""
-
     def __init__(self, settings: Optional[Settings] = None) -> None:
         self._settings = settings or Settings()
         self.dimension = self._settings.embedding_dimension
         self._model = None
 
         if self._settings.embedding_backend == "sentence_transformers":
-            try:  # pragma: no cover - downloads model weights on first run
+            try:
                 from sentence_transformers import SentenceTransformer
 
                 self._model = SentenceTransformer(self._settings.embedding_model)
@@ -43,14 +36,12 @@ class EmbeddingService:
         return self._settings.embedding_model if self._model is not None else f"hash-{self.dimension}d"
 
     def embed(self, text: str) -> List[float]:
-        """Return a unit-normalized embedding vector for `text`."""
-        if self._model is not None:  # pragma: no cover
+        if self._model is not None:
             vec = self._model.encode(text, normalize_embeddings=True)
             return [float(x) for x in vec]
         return self._hash_embed(text)
 
     def _hash_embed(self, text: str) -> List[float]:
-        """Deterministic feature-hashing embedding over unigrams and bigrams."""
         vec = [0.0] * self.dimension
         tokens = TOKEN_RE.findall(text.lower())
         if not tokens:
