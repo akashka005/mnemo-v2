@@ -8,6 +8,7 @@ from app.api.routes import (
     knowledge,
     memory,
     sources,
+    studio,
     timeline,
 )
 
@@ -20,6 +21,7 @@ ALL_ROUTERS = [
     sources.router,
     timeline.router,
     evaluation.router,
+    studio.router,
 ]
 
 __all__ = ["ALL_ROUTERS"]
