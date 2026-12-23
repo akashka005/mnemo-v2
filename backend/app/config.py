@@ -34,9 +34,10 @@ class Settings(BaseSettings):
     neo4j_database: str = "neo4j"
 
     # LLM Provider (provider-agnostic by design; Groq is the default adapter)
+    # Available Groq reasoning/text models: openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b
     llm_provider: Literal["groq", "heuristic"] = "groq"
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     llm_temperature: float = 0.1
     llm_max_tokens: int = 1024
     llm_timeout_seconds: float = 30.0
