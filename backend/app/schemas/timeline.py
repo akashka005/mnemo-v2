@@ -1,20 +1,12 @@
-"""Immutable evolution event, timeline reconstruction, and reversibility schemas."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
-
 from pydantic import BaseModel, Field
-
 from app.schemas.common import CKEState, EventType, utc_now
 from app.schemas.fact import FactRecord
 
-
 class EventRecord(BaseModel):
-    """Immutable graph-evolution event supporting auditability and reversibility."""
-
     event_id: str = Field(default_factory=lambda: f"evt_{uuid4().hex[:12]}")
     event_type: EventType
     decision_state: Optional[CKEState] = None
@@ -34,8 +26,6 @@ class EventRecord(BaseModel):
 
 
 class TimelineListResponse(BaseModel):
-    """Paginated event timeline response."""
-
     items: List[EventRecord]
     total: int
     limit: int
@@ -43,8 +33,6 @@ class TimelineListResponse(BaseModel):
 
 
 class ReconstructRequest(BaseModel):
-    """Request to reconstruct historical memory state at a specific timestamp."""
-
     as_of: datetime
     timeline: str = Field(default="valid", pattern="^(valid|transaction|bitemporal)$")
     subject_filter: Optional[str] = None
@@ -52,8 +40,6 @@ class ReconstructRequest(BaseModel):
 
 
 class ReconstructResponse(BaseModel):
-    """Historical snapshot reconstructed from temporal intervals and immutable events."""
-
     as_of: datetime
     timeline: str
     active_facts: List[FactRecord]
@@ -63,16 +49,12 @@ class ReconstructResponse(BaseModel):
 
 
 class RevertRequest(BaseModel):
-    """Request payload for `/api/v1/memory/revert`."""
-
     event_id: str = Field(..., min_length=1)
     reason: str = Field(..., min_length=3, max_length=1000)
     actor: str = Field(default="admin", min_length=1, max_length=128)
 
 
 class RevertResponse(BaseModel):
-    """Result of executing a compensating reversal operation."""
-
     reverted_event_id: str
     compensating_event: EventRecord
     restored_fact_ids: List[str] = Field(default_factory=list)

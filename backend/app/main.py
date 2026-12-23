@@ -1,15 +1,10 @@
-"""FastAPI application entrypoint for MNEMO v2 — Self-Evolving Cognitive Knowledge Engine."""
-
 from __future__ import annotations
-
 import logging
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
-
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-
 from app.api.routes import ALL_ROUTERS
 from app.config import Settings, get_settings
 from app.dependencies import get_container, reset_container
@@ -20,7 +15,6 @@ logger = logging.getLogger(__name__)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
-    """Application factory creating a configured FastAPI instance."""
     cfg = settings or get_settings()
 
     logging.basicConfig(

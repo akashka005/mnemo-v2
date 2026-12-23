@@ -1,19 +1,11 @@
-"""CKE Decision schemas capturing full explainability and evidence breakdown."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
-
 from pydantic import BaseModel, Field
-
 from app.schemas.common import CKEState, utc_now
 
-
 class EvidenceBreakdown(BaseModel):
-    """Quantitative signals evaluated by the CKE Decision Engine."""
-
     semantic_similarity: float = Field(default=0.0, ge=0.0, le=1.0)
     entity_match: bool = False
     predicate_match: bool = False
@@ -29,8 +21,6 @@ class EvidenceBreakdown(BaseModel):
 
 
 class DecisionRecord(BaseModel):
-    """Persisted CKE Decision node linking incoming facts, existing facts, rationale, and events."""
-
     decision_id: str = Field(default_factory=lambda: f"dec_{uuid4().hex[:12]}")
     incoming_fact_summary: str
     incoming_fact_id: Optional[str] = None
@@ -50,7 +40,6 @@ class DecisionRecord(BaseModel):
 
 
 class DecisionListResponse(BaseModel):
-    """Paginated response for `/api/v1/decisions`."""
 
     items: List[DecisionRecord]
     total: int

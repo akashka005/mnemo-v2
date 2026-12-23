@@ -1,19 +1,9 @@
-"""MNEMO Studio live API adapter backed 100% by the real MNEMO v2 cognitive engine.
-
-Exposes the exact view models required by MNEMO Studio (/frontend) with zero mock data:
-every stat, graph node, decision, conflict, timeline event, playground query, source,
-experiment, and benchmark is computed live from the ServiceContainer.
-"""
-
 from __future__ import annotations
-
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
-
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
-
 from app.core.temporal import ensure_utc, is_valid_at
 from app.dependencies import ServiceContainer, get_container
 from app.exceptions import MnemoError
@@ -36,8 +26,6 @@ from app.schemas.source import SourceCreate, SourceRecord
 from app.schemas.timeline import EventRecord, ReconstructRequest
 
 router = APIRouter(prefix="/api/v1/studio", tags=["studio"])
-
-# Live in-memory session history for Playground queries & Experiment runs (populated only by real executions)
 _playground_history: List[Dict[str, Any]] = []
 _experiment_runs: List[Dict[str, Any]] = []
 _studio_settings_overrides: Dict[str, Any] = {
@@ -506,10 +494,6 @@ def _build_evolution_series(container: ServiceContainer, range_str: str) -> List
         )
     return series
 
-
-# ---- ROUTES ----
-
-
 @router.get("/health")
 def studio_health(container: ServiceContainer = Depends(get_container)) -> Dict[str, Any]:
     return {"dataMode": "live", "services": _system_health(container)}
@@ -606,8 +590,6 @@ def studio_graph(
     nodes_map: Dict[str, Dict[str, Any]] = {}
     for ent in container.repo.store.entities.values():
         nodes_map[ent.entity_id] = _serialize_entity(container, ent)
-
-    # Ensure every fact's object also has a renderable node in react-force-graph-2d
     for fact in filtered_facts:
         obj_id = _object_node_id(fact)
         if obj_id not in nodes_map:
@@ -761,7 +743,6 @@ def studio_resolve_conflict(
         "conflict": _serialize_conflict(container, res.conflict),
         "event": _serialize_event(container, ev) if ev else None,
     }
-
 
 @router.get("/timeline")
 def studio_timeline(
@@ -989,7 +970,6 @@ def studio_create_experiment(
     }
     _experiment_runs.insert(0, run_record)
     return {"experiment": run_record}
-
 
 @router.get("/sources")
 def studio_sources(container: ServiceContainer = Depends(get_container)) -> Dict[str, Any]:

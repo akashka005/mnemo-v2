@@ -1,11 +1,7 @@
-"""Reproducible benchmark & ablation runner (v2.md Sections 13-15)."""
-
 from __future__ import annotations
-
 import time
 from datetime import datetime
 from typing import Any, Dict, List, Optional
-
 from app.config import Settings
 from app.core.cke_engine import CKEEngine
 from app.core.confidence import compute_evidence_strength
@@ -77,8 +73,6 @@ def _build_candidate(fact_data: Dict[str, Any]) -> FactCandidate:
 
 
 class BenchmarkRunner:
-    """Runs controlled evaluations and ablation studies across memory architectures."""
-
     def __init__(self, settings: Optional[Settings] = None) -> None:
         self.settings = settings or Settings()
         self.cke_engine = CKEEngine(self.settings)

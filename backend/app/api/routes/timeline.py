@@ -1,12 +1,7 @@
-"""Timeline & historical memory reconstruction endpoints."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Optional
-
 from fastapi import APIRouter, Depends, Query
-
 from app.dependencies import ServiceContainer, get_container
 from app.schemas.timeline import (
     ReconstructRequest,
@@ -32,7 +27,6 @@ def get_timeline(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> TimelineListResponse:
-    """Retrieve immutable graph evolution event history."""
     all_events = container.repo.list_events(
         since=since,
         until=until,
@@ -54,5 +48,4 @@ def reconstruct_memory(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> ReconstructResponse:
-    """Reconstruct historical cognitive memory at a specified timestamp."""
     return container.reversibility.reconstruct_at(request)

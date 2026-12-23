@@ -1,10 +1,6 @@
-"""Application service container and FastAPI dependency providers."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import Optional
-
 from app.agents.orchestrator import MemoryOrchestrator
 from app.config import Settings, get_settings
 from app.core.cke_engine import CKEEngine
@@ -22,8 +18,6 @@ from app.retrieval.embeddings import EmbeddingService
 
 @dataclass
 class ServiceContainer:
-    """Holds initialized singleton services for the MNEMO v2 backend."""
-
     settings: Settings
     repo: GraphRepository
     llm: GroqLLMClient
@@ -46,7 +40,6 @@ _container: Optional[ServiceContainer] = None
 
 
 def build_container(settings: Optional[Settings] = None) -> ServiceContainer:
-    """Construct a fresh, fully wired ServiceContainer."""
     cfg = settings or get_settings()
     neo4j_client: Optional[Neo4jClient] = None
     if cfg.mnemo_storage_backend == "neo4j":
@@ -86,7 +79,6 @@ def build_container(settings: Optional[Settings] = None) -> ServiceContainer:
 
 
 def get_container() -> ServiceContainer:
-    """FastAPI dependency returning the active ServiceContainer."""
     global _container
     if _container is None:
         _container = build_container()
@@ -94,7 +86,6 @@ def get_container() -> ServiceContainer:
 
 
 def reset_container(settings: Optional[Settings] = None) -> ServiceContainer:
-    """Reset the global container (used by tests and lifecycle hooks)."""
     global _container
     if _container is not None:
         _container.close()

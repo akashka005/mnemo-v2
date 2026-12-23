@@ -1,26 +1,18 @@
-"""Baseline memory architectures for empirical comparison against MNEMO v2 (v2.md Section 14)."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import Optional
-
 from app.core.cke_engine import CKEEngine
 from app.schemas.common import CKEState
 from app.schemas.evaluation import AblationConfig
 from app.schemas.fact import FactCandidate, FactRecord
 from app.schemas.source import SourceRecord
 
-
 @dataclass
 class BaselinePrediction:
-    """Single-case prediction from a baseline or MNEMO system."""
-
     predicted_state: CKEState
     stale_fact_left_active: bool
     temporal_preserved: bool
     provenance_recorded: bool
-
 
 def evaluate_case_for_system(
     system_name: str,
@@ -32,11 +24,9 @@ def evaluate_case_for_system(
     cke_engine: CKEEngine,
     ablation: AblationConfig,
 ) -> BaselinePrediction:
-    """Run a single CKE benchmark case under the specified architecture."""
     existing_list = [existing_fact] if existing_fact is not None else []
 
     if system_name == "vector_rag":
-        # Append-only vector store: always treats every incoming fact as NOVEL
         stale = expected_state == CKEState.SUPERSEDING
         return BaselinePrediction(
             predicted_state=CKEState.NOVEL,
@@ -46,7 +36,6 @@ def evaluate_case_for_system(
         )
 
     if system_name == "graph_rag":
-        # Non-CKE knowledge graph: appends novel facts, reinforces exact matches, appends conflicts
         if existing_fact is None:
             pred = CKEState.NOVEL
         elif existing_fact.object.strip().lower() == candidate.object.strip().lower():
@@ -61,7 +50,6 @@ def evaluate_case_for_system(
         )
 
     if system_name == "overwrite_baseline":
-        # Naive overwrite memory: replaces any existing fact on contradiction regardless of evidence
         if existing_fact is None:
             pred = CKEState.NOVEL
         elif existing_fact.object.strip().lower() == candidate.object.strip().lower():
@@ -90,7 +78,6 @@ def evaluate_case_for_system(
             provenance_recorded=no_cke_ablation.enable_provenance,
         )
 
-    # Default: full MNEMO v2 with CKE engine + requested ablation config
     out = cke_engine.evaluate(
         candidate,
         incoming_source,

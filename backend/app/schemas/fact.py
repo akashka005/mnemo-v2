@@ -1,19 +1,12 @@
-"""Fact schemas with bitemporal validity, confidence, and provenance."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
-
 from pydantic import BaseModel, Field
-
 from app.schemas.common import FactStatus, utc_now
 
 
 class FactCandidate(BaseModel):
-    """Structured knowledge candidate produced by the Extraction Agent."""
-
     subject: str = Field(..., min_length=1, max_length=256)
     subject_type: str = Field(default="Entity", max_length=64)
     predicate: str = Field(..., min_length=1, max_length=128)
@@ -28,15 +21,12 @@ class FactCandidate(BaseModel):
     metadata: Dict[str, Any] = Field(default_factory=dict)
 
     def render_statement(self) -> str:
-        """Return natural-language statement for embedding and display."""
         if self.statement:
             return self.statement
         return f"{self.subject} {self.predicate.replace('_', ' ')} {self.object}."
 
 
 class FactRecord(BaseModel):
-    """Persisted Fact node in the MNEMO v2 temporal knowledge graph."""
-
     fact_id: str = Field(default_factory=lambda: f"fact_{uuid4().hex[:12]}")
     subject_id: str
     subject_name: str
@@ -62,8 +52,6 @@ class FactRecord(BaseModel):
 
 
 class FactProvenanceChain(BaseModel):
-    """Full provenance audit trail for a single fact."""
-
     fact: FactRecord
     sources: List[Dict[str, Any]] = Field(default_factory=list)
     decisions: List[Dict[str, Any]] = Field(default_factory=list)
@@ -73,8 +61,6 @@ class FactProvenanceChain(BaseModel):
 
 
 class FactListResponse(BaseModel):
-    """Paginated response for `/api/v1/knowledge/facts`."""
-
     items: List[FactRecord]
     total: int
     limit: int

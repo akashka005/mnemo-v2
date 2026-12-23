@@ -1,19 +1,12 @@
-"""Evaluation, benchmark, and ablation schemas."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from uuid import uuid4
-
 from pydantic import BaseModel, Field
-
 from app.schemas.common import CKEState, utc_now
 
 
 class CKEDatasetItem(BaseModel):
-    """Single annotated example in the CKE evaluation dataset."""
-
     item_id: str
     existing_fact: Optional[Dict[str, Any]] = None
     incoming_fact: Dict[str, Any]
@@ -26,8 +19,6 @@ class CKEDatasetItem(BaseModel):
 
 
 class AblationConfig(BaseModel):
-    """Component toggles for systematic ablation studies (v2.md Section 15)."""
-
     enable_cke: bool = True
     enable_provenance: bool = True
     enable_temporal: bool = True
@@ -36,8 +27,6 @@ class AblationConfig(BaseModel):
 
 
 class EvaluationMetrics(BaseModel):
-    """Core & operational metrics from v2.md Section 15."""
-
     answer_accuracy: float = Field(default=0.0, ge=0.0, le=1.0)
     cke_classification_accuracy: float = Field(default=0.0, ge=0.0, le=1.0)
     stale_fact_error_rate: float = Field(default=0.0, ge=0.0, le=1.0)
@@ -52,8 +41,6 @@ class EvaluationMetrics(BaseModel):
 
 
 class EvaluationRunRequest(BaseModel):
-    """Request payload for `/api/v1/evaluation/run`."""
-
     dataset_name: str = Field(default="cke_builtin_v1")
     systems: List[str] = Field(
         default_factory=lambda: ["mnemo_v2", "mnemo_no_cke", "vector_rag", "overwrite_baseline"]
@@ -63,8 +50,6 @@ class EvaluationRunRequest(BaseModel):
 
 
 class SystemEvaluationResult(BaseModel):
-    """Evaluation output for a single architecture or ablation variant."""
-
     system_name: str
     metrics: EvaluationMetrics
     total_cases: int
@@ -74,8 +59,6 @@ class SystemEvaluationResult(BaseModel):
 
 
 class EvaluationRunResponse(BaseModel):
-    """Reproducible benchmark run report."""
-
     run_id: str = Field(default_factory=lambda: f"eval_{uuid4().hex[:12]}")
     dataset_name: str
     seed: int

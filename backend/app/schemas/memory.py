@@ -1,12 +1,7 @@
-"""Memory ingestion, query, and selective forgetting schemas."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Any, Dict, List, Optional
-
 from pydantic import BaseModel, Field
-
 from app.schemas.common import CKEState, utc_now
 from app.schemas.conflict import ConflictRecord
 from app.schemas.decision import DecisionRecord
@@ -15,8 +10,6 @@ from app.schemas.source import SourceCreate, SourceRecord
 
 
 class MemoryIngestRequest(BaseModel):
-    """Request payload for `/api/v1/memory/ingest`."""
-
     content: str = Field(..., min_length=1, max_length=50000)
     source: SourceCreate
     structured_facts: Optional[List[FactCandidate]] = None
@@ -27,8 +20,6 @@ class MemoryIngestRequest(BaseModel):
 
 
 class MemoryIngestItemResult(BaseModel):
-    """Outcome for a single extracted fact candidate during ingestion."""
-
     candidate: FactCandidate
     decision: DecisionRecord
     fact: Optional[FactRecord] = None
@@ -36,10 +27,7 @@ class MemoryIngestItemResult(BaseModel):
     conflict: Optional[ConflictRecord] = None
     event_id: Optional[str] = None
 
-
 class MemoryIngestResponse(BaseModel):
-    """Structured response for `/api/v1/memory/ingest`."""
-
     source: SourceRecord
     deduplicated: bool = False
     extracted_count: int
@@ -51,7 +39,6 @@ class MemoryIngestResponse(BaseModel):
 
 
 class MemoryQueryRequest(BaseModel):
-    """Request payload for `/api/v1/memory/query`."""
 
     query: str = Field(..., min_length=1, max_length=4000)
     as_of: Optional[datetime] = None
@@ -63,8 +50,6 @@ class MemoryQueryRequest(BaseModel):
 
 
 class RetrievedFactItem(BaseModel):
-    """A fact retrieved via hybrid graph + vector search with scoring breakdown."""
-
     fact: FactRecord
     combined_score: float
     vector_score: float = 0.0
@@ -74,8 +59,6 @@ class RetrievedFactItem(BaseModel):
 
 
 class MemoryQueryResponse(BaseModel):
-    """Evidence-grounded response from `/api/v1/memory/query`."""
-
     query: str
     as_of: datetime = Field(default_factory=utc_now)
     answer: str
@@ -89,8 +72,6 @@ class MemoryQueryResponse(BaseModel):
 
 
 class ForgettingCandidate(BaseModel):
-    """Fact evaluated by the Selective Forgetting policy."""
-
     fact_id: str
     statement: str
     retention_score: float
@@ -99,16 +80,12 @@ class ForgettingCandidate(BaseModel):
 
 
 class ForgettingRunRequest(BaseModel):
-    """Request to evaluate or apply selective forgetting / archival."""
-
     dry_run: bool = True
     min_age_days: int = Field(default=90, ge=0)
     retention_threshold: float = Field(default=0.35, ge=0.0, le=1.0)
 
 
 class ForgettingRunResponse(BaseModel):
-    """Outcome of a selective forgetting pass."""
-
     dry_run: bool
     evaluated_count: int
     retired_fact_ids: List[str] = Field(default_factory=list)
@@ -117,8 +94,6 @@ class ForgettingRunResponse(BaseModel):
 
 
 class MemoryStatsResponse(BaseModel):
-    """High-level cognitive memory statistics for overview dashboards."""
-
     total_entities: int
     total_facts: int
     active_facts: int

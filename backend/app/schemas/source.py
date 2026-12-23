@@ -1,19 +1,12 @@
-"""Source provenance schemas."""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import Any, Dict, Optional
 from uuid import uuid4
-
 from pydantic import BaseModel, Field
-
 from app.schemas.common import SourceType, utc_now
 
 
 class SourceCreate(BaseModel):
-    """Metadata describing the origin of ingested information."""
-
     source_id: Optional[str] = None
     name: str = Field(..., min_length=1, max_length=256)
     source_type: SourceType = SourceType.CONVERSATION
@@ -27,8 +20,6 @@ class SourceCreate(BaseModel):
 
 
 class SourceRecord(BaseModel):
-    """Persisted Source node in the cognitive memory graph."""
-
     source_id: str = Field(default_factory=lambda: f"src_{uuid4().hex[:12]}")
     name: str
     source_type: SourceType = SourceType.CONVERSATION

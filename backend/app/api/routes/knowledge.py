@@ -1,11 +1,6 @@
-"""Knowledge graph inspection endpoints: facts, provenance chains, entities, and graph export."""
-
 from __future__ import annotations
-
 from typing import Any, Dict, List, Optional
-
 from fastapi import APIRouter, Depends, Query
-
 from app.dependencies import ServiceContainer, get_container
 from app.schemas.common import FactStatus
 from app.schemas.entity import EntityRecord
@@ -29,7 +24,6 @@ def list_facts(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> FactListResponse:
-    """Retrieve facts with optional filtering by status, subject, and predicate."""
     all_matching = container.repo.list_facts(
         status=status,
         subject=subject,
@@ -52,7 +46,6 @@ def inspect_fact(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> FactProvenanceChain:
-    """Inspect a single fact along with its full provenance chain, decisions, events, and conflicts."""
     return container.provenance.get_fact_provenance(fact_id)
 
 
@@ -61,7 +54,6 @@ def list_entities(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> List[EntityRecord]:
-    """List all resolved entities in the knowledge graph."""
     return container.repo.list_entities()
 
 
@@ -70,7 +62,6 @@ def export_graph(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> Dict[str, Any]:
-    """Export nodes and edges in a graph-explorer-friendly JSON format (for react-force-graph-2d)."""
     nodes: List[Dict[str, Any]] = []
     for ent in container.repo.store.entities.values():
         nodes.append(

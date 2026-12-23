@@ -1,17 +1,11 @@
-"""Annotated CKE benchmark datasets (v2.md Section 13.1)."""
-
 from __future__ import annotations
-
 import json
 from pathlib import Path
 from typing import List
-
 from app.schemas.common import CKEState
 from app.schemas.evaluation import CKEDatasetItem
 
-
 def get_builtin_cke_dataset() -> List[CKEDatasetItem]:
-    """Return the built-in annotated CKE dataset covering all 4 states and edge cases."""
     return [
         CKEDatasetItem(
             item_id="cke_001",
@@ -343,7 +337,6 @@ def get_builtin_cke_dataset() -> List[CKEDatasetItem]:
 
 
 def load_dataset(name_or_path: str) -> List[CKEDatasetItem]:
-    """Load the built-in dataset or a custom JSON file of `CKEDatasetItem` records."""
     if name_or_path == "cke_builtin_v1":
         return get_builtin_cke_dataset()
 

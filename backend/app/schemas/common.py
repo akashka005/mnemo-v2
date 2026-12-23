@@ -1,7 +1,4 @@
-"""Common domain enums, timestamps, and structured error schemas."""
-
 from __future__ import annotations
-
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Dict, Optional
@@ -10,13 +7,10 @@ from pydantic import BaseModel, Field
 
 
 def utc_now() -> datetime:
-    """Return a timezone-aware UTC datetime."""
     return datetime.now(timezone.utc)
 
 
 class CKEState(str, Enum):
-    """Four-state Cognitive Knowledge Evolution classification."""
-
     NOVEL = "NOVEL"
     REINFORCING = "REINFORCING"
     SUPERSEDING = "SUPERSEDING"
@@ -24,8 +18,6 @@ class CKEState(str, Enum):
 
 
 class FactStatus(str, Enum):
-    """Lifecycle status of a Fact node in the cognitive memory graph."""
-
     ACTIVE = "ACTIVE"
     SUPERSEDED = "SUPERSEDED"
     CONTESTED = "CONTESTED"
@@ -34,7 +26,6 @@ class FactStatus(str, Enum):
 
 
 class ConflictStatus(str, Enum):
-    """Resolution lifecycle of a quarantined Conflict node."""
 
     OPEN = "OPEN"
     UNDER_REVIEW = "UNDER_REVIEW"
@@ -42,7 +33,6 @@ class ConflictStatus(str, Enum):
 
 
 class ResolutionOutcome(str, Enum):
-    """Supported conflict-quarantine resolution actions from v2.md Section 6."""
 
     ACCEPT_INCOMING = "accept_incoming"
     RETAIN_EXISTING = "retain_existing"
@@ -52,7 +42,6 @@ class ResolutionOutcome(str, Enum):
 
 
 class EventType(str, Enum):
-    """Immutable graph-evolution event types."""
 
     FACT_CREATED = "FACT_CREATED"
     FACT_REINFORCED = "FACT_REINFORCED"
@@ -65,7 +54,6 @@ class EventType(str, Enum):
 
 
 class SourceType(str, Enum):
-    """Originating source channel for ingested knowledge."""
 
     CONVERSATION = "conversation"
     DOCUMENT = "document"
@@ -76,7 +64,6 @@ class SourceType(str, Enum):
 
 
 class ErrorResponse(BaseModel):
-    """Structured API error envelope."""
 
     error: str
     code: str
@@ -85,7 +72,6 @@ class ErrorResponse(BaseModel):
 
 
 class PaginationMeta(BaseModel):
-    """Standard pagination metadata."""
 
     total: int
     limit: int
@@ -94,7 +80,6 @@ class PaginationMeta(BaseModel):
 
 
 class HealthResponse(BaseModel):
-    """Service health and storage connectivity snapshot."""
 
     status: str = "ok"
     version: str = "2.0.0"

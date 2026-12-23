@@ -1,11 +1,6 @@
-"""CKE Decision inspection endpoints."""
-
 from __future__ import annotations
-
 from typing import Optional
-
 from fastapi import APIRouter, Depends, Query
-
 from app.dependencies import ServiceContainer, get_container
 from app.exceptions import NotFoundError
 from app.schemas.common import CKEState
@@ -27,7 +22,6 @@ def list_decisions(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> DecisionListResponse:
-    """List CKE classification decisions with state distribution summary."""
     all_items = container.repo.list_decisions(state=state, limit=10000, offset=0)
     return DecisionListResponse(
         items=all_items[offset : offset + limit],
@@ -44,7 +38,6 @@ def inspect_decision(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> DecisionRecord:
-    """Inspect a specific CKE decision record and its evidence breakdown."""
     decision = container.repo.get_decision(decision_id)
     if decision is None:
         raise NotFoundError("Decision", decision_id)

@@ -1,11 +1,6 @@
-"""Conflict Quarantine endpoints: inspect and resolve quarantined contradictions."""
-
 from __future__ import annotations
-
 from typing import Optional
-
 from fastapi import APIRouter, Depends, Query
-
 from app.dependencies import ServiceContainer, get_container
 from app.exceptions import NotFoundError
 from app.schemas.common import ConflictStatus
@@ -32,7 +27,6 @@ def list_conflicts(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> ConflictListResponse:
-    """List quarantined conflicts with optional status filtering."""
     all_items = container.repo.list_conflicts(status=status, limit=10000, offset=0)
     open_count = sum(
         1 for c in container.repo.store.conflicts.values() if c.status != ConflictStatus.RESOLVED
@@ -52,7 +46,6 @@ def inspect_conflict(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> ConflictRecord:
-    """Inspect a specific quarantined conflict."""
     conflict = container.repo.get_conflict(conflict_id)
     if conflict is None:
         raise NotFoundError("Conflict", conflict_id)
@@ -66,5 +59,4 @@ def resolve_conflict(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("writer", "admin")),
 ) -> ConflictResolveResponse:
-    """Resolve a quarantined conflict using accept_incoming, retain_existing, merge_evidence, keep_contested, or mark_invalid."""
     return container.quarantine.resolve_conflict(conflict_id, request)

@@ -1,7 +1,4 @@
-"""Source provenance endpoints."""
-
 from __future__ import annotations
-
 from typing import List
 
 from fastapi import APIRouter, Depends, Query
@@ -25,7 +22,6 @@ def list_sources(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> List[SourceRecord]:
-    """List recorded provenance sources."""
     return container.repo.list_sources(limit=limit, offset=offset)
 
 
@@ -35,7 +31,6 @@ def inspect_source(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> SourceRecord:
-    """Inspect a specific Source record."""
     source = container.repo.get_source(source_id)
     if source is None:
         raise NotFoundError("Source", source_id)

@@ -1,15 +1,9 @@
-"""Evaluation metrics computation for CKE and cognitive memory benchmarks (v2.md Section 15)."""
-
 from __future__ import annotations
-
 from typing import Dict, List
-
 from app.schemas.common import CKEState
 from app.schemas.evaluation import EvaluationMetrics
 
-
 def build_confusion_matrix(expected: List[CKEState], predicted: List[CKEState]) -> Dict[str, Dict[str, int]]:
-    """Build a 4x4 confusion matrix over CKE states."""
     states = [s.value for s in CKEState]
     matrix: Dict[str, Dict[str, int]] = {row: {col: 0 for col in states} for row in states}
     for exp, pred in zip(expected, predicted):
@@ -31,7 +25,6 @@ def compute_metrics(
     latencies_ms: List[float],
     total_tokens: int = 0,
 ) -> EvaluationMetrics:
-    """Compute core and operational metrics from benchmark run outcomes."""
     total = max(1, len(expected_states))
     correct = sum(1 for e, p in zip(expected_states, predicted_states) if e == p)
     cke_acc = round(correct / total, 4)

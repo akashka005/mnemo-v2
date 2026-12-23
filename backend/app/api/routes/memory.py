@@ -1,9 +1,5 @@
-"""Memory endpoints: ingest, query, revert, selective forgetting, and statistics."""
-
 from __future__ import annotations
-
 from fastapi import APIRouter, Depends
-
 from app.dependencies import ServiceContainer, get_container
 from app.schemas.common import ConflictStatus, FactStatus
 from app.schemas.memory import (
@@ -31,7 +27,6 @@ def ingest_memory(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("writer", "admin")),
 ) -> MemoryIngestResponse:
-    """Ingest new information through the multi-agent CKE evolution pipeline."""
     return container.orchestrator.ingest(request)
 
 
@@ -41,7 +36,6 @@ def query_memory(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> MemoryQueryResponse:
-    """Query cognitive memory using hybrid graph + vector retrieval and grounded reasoning."""
     return container.orchestrator.query(request)
 
 
@@ -51,7 +45,6 @@ def revert_memory_operation(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("admin")),
 ) -> RevertResponse:
-    """Execute a compensating reversal for a previously committed reversible evolution event."""
     return container.reversibility.revert_event(request)
 
 
@@ -61,7 +54,6 @@ def run_selective_forgetting(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("admin")),
 ) -> ForgettingRunResponse:
-    """Evaluate or apply selective forgetting / archival retirement on low-value facts."""
     return container.forgetting.run(request)
 
 
@@ -70,7 +62,6 @@ def get_memory_stats(
     container: ServiceContainer = Depends(get_container),
     _principal: Principal = Depends(require_role("reader", "writer", "admin")),
 ) -> MemoryStatsResponse:
-    """Return high-level cognitive memory metrics for dashboards and monitoring."""
     facts = list(container.repo.store.facts.values())
     open_conflicts = sum(
         1 for c in container.repo.store.conflicts.values() if c.status != ConflictStatus.RESOLVED
