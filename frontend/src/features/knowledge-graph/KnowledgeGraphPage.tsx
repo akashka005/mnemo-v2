@@ -123,7 +123,6 @@ export function KnowledgeGraphPage() {
       ),
   });
 
-  // Sync URL selection changes
   useEffect(() => {
     const eId = searchParams.get('entityId');
     const fId = searchParams.get('factId');
@@ -131,7 +130,6 @@ export function KnowledgeGraphPage() {
     if (fId) setSelectedFactId(fId);
   }, [searchParams]);
 
-  // Select default fact/entity on initial load if none selected
   useEffect(() => {
     if (!data) return;
     if (!selectedEntityId && !selectedFactId && data.nodes.length > 0) {
@@ -189,8 +187,6 @@ export function KnowledgeGraphPage() {
       links,
     };
   }, [data, hideUnrelated, neighborIds]);
-
-  // Tune D3 force layout spacing so node labels stay cleanly separated
   useEffect(() => {
     const fg = fgRef.current;
     if (!fg) return;
@@ -288,16 +284,12 @@ export function KnowledgeGraphPage() {
           onRetry={() => refetch()}
         />
       )}
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left Filter Panel */}
         <aside
           aria-label="Graph filters"
-          className={`lg:col-span-3 bg-white border border-[#E6E9EF] rounded-md p-4 space-y-5 ${
-            showFiltersMobile ? 'block' : 'hidden lg:block'
-          }`}
+          className={`lg:col-span-3 bg-white border border-[#E6E9EF] rounded-md p-4 space-y-5 ${showFiltersMobile ? 'block' : 'hidden lg:block'
+            }`}
         >
-          {/* Entity Search */}
           <div>
             <label htmlFor="graph-search" className="block text-xs font-medium text-[#171A22] mb-1.5">
               Search entities
@@ -314,33 +306,27 @@ export function KnowledgeGraphPage() {
               />
             </div>
           </div>
-
-          {/* Color Encoding Mode */}
           <div>
             <p className="text-xs font-medium text-[#171A22] mb-1.5">Node color encoding</p>
             <div className="grid grid-cols-2 p-0.5 bg-[#F0F2F5] rounded-md">
               <button
                 type="button"
                 onClick={() => setColorMode('cke')}
-                className={`py-1 text-xs font-medium rounded transition-colors ${
-                  colorMode === 'cke' ? 'bg-white text-[#171A22] shadow-xs' : 'text-[#626B78]'
-                }`}
+                className={`py-1 text-xs font-medium rounded transition-colors ${colorMode === 'cke' ? 'bg-white text-[#171A22] shadow-xs' : 'text-[#626B78]'
+                  }`}
               >
                 CKE State
               </button>
               <button
                 type="button"
                 onClick={() => setColorMode('category')}
-                className={`py-1 text-xs font-medium rounded transition-colors ${
-                  colorMode === 'category' ? 'bg-white text-[#171A22] shadow-xs' : 'text-[#626B78]'
-                }`}
+                className={`py-1 text-xs font-medium rounded transition-colors ${colorMode === 'category' ? 'bg-white text-[#171A22] shadow-xs' : 'text-[#626B78]'
+                  }`}
               >
                 Category
               </button>
             </div>
           </div>
-
-          {/* CKE State Filter */}
           <div>
             <p className="text-xs font-medium text-[#171A22] mb-2">CKE state filters</p>
             <div className="space-y-1.5">
@@ -360,8 +346,6 @@ export function KnowledgeGraphPage() {
               })}
             </div>
           </div>
-
-          {/* Entity Categories */}
           <div>
             <p className="text-xs font-medium text-[#171A22] mb-2">Entity categories</p>
             <div className="grid grid-cols-2 gap-1.5">
@@ -372,11 +356,10 @@ export function KnowledgeGraphPage() {
                     key={cat}
                     type="button"
                     onClick={() => toggleCategory(cat)}
-                    className={`px-2 py-1 text-left text-xs rounded border transition-colors truncate ${
-                      active
-                        ? 'bg-[#EAF0FC] border-[#315EBD] text-[#315EBD] font-medium'
-                        : 'bg-white border-[#E6E9EF] text-[#626B78] hover:text-[#171A22]'
-                    }`}
+                    className={`px-2 py-1 text-left text-xs rounded border transition-colors truncate ${active
+                      ? 'bg-[#EAF0FC] border-[#315EBD] text-[#315EBD] font-medium'
+                      : 'bg-white border-[#E6E9EF] text-[#626B78] hover:text-[#171A22]'
+                      }`}
                   >
                     {cat}
                   </button>
@@ -384,8 +367,6 @@ export function KnowledgeGraphPage() {
               })}
             </div>
           </div>
-
-          {/* Relationship Type Filter */}
           <div>
             <label htmlFor="graph-predicate" className="block text-xs font-medium text-[#171A22] mb-1.5">
               Relationship type
@@ -404,8 +385,6 @@ export function KnowledgeGraphPage() {
               ))}
             </select>
           </div>
-
-          {/* Temporal Filter & Graph Size Limit */}
           <div className="grid grid-cols-2 gap-2.5">
             <div>
               <label htmlFor="graph-as-of" className="block text-xs font-medium text-[#171A22] mb-1">
@@ -435,8 +414,6 @@ export function KnowledgeGraphPage() {
               </select>
             </div>
           </div>
-
-          {/* Quick Accessible Entity Directory */}
           <div className="pt-3 border-t border-[#E6E9EF]">
             <p className="text-xs font-medium text-[#171A22] mb-2">
               Visible entities ({graphData.nodes.length})
@@ -451,11 +428,10 @@ export function KnowledgeGraphPage() {
                       setSelectedEntityId(node.id);
                       setSearchParams({ entityId: node.id });
                     }}
-                    className={`w-full text-left px-2.5 py-1.5 text-xs flex items-center justify-between gap-2 transition-colors ${
-                      selectedEntityId === node.id
-                        ? 'bg-[#EAF0FC] text-[#315EBD] font-medium'
-                        : 'bg-white text-[#171A22] hover:bg-[#F7F8FA]'
-                    }`}
+                    className={`w-full text-left px-2.5 py-1.5 text-xs flex items-center justify-between gap-2 transition-colors ${selectedEntityId === node.id
+                      ? 'bg-[#EAF0FC] text-[#315EBD] font-medium'
+                      : 'bg-white text-[#171A22] hover:bg-[#F7F8FA]'
+                      }`}
                   >
                     <span className="truncate">{node.label}</span>
                     <span className="font-mono text-[10px] text-[#929AA6] shrink-0">
@@ -467,13 +443,10 @@ export function KnowledgeGraphPage() {
             </ul>
           </div>
         </aside>
-
-        {/* Center Interactive Force Graph Canvas */}
         <section
           aria-label="Interactive knowledge graph canvas"
           className="lg:col-span-6 bg-white border border-[#E6E9EF] rounded-md overflow-hidden flex flex-col"
         >
-          {/* Graph Controls Toolbar */}
           <div className="px-3.5 py-2.5 border-b border-[#E6E9EF] bg-[#F7F8FA] flex flex-wrap items-center justify-between gap-2 text-xs">
             <div className="font-mono text-[#626B78] tabular-nums">
               {graphData.nodes.length} nodes · {graphData.links.length} facts
@@ -484,11 +457,10 @@ export function KnowledgeGraphPage() {
                 type="button"
                 onClick={() => setHideUnrelated((v) => !v)}
                 disabled={neighborIds.size === 0}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border text-xs transition-colors disabled:opacity-50 ${
-                  hideUnrelated
-                    ? 'bg-[#EAF0FC] border-[#315EBD] text-[#315EBD]'
-                    : 'bg-white border-[#E6E9EF] text-[#171A22] hover:bg-[#F0F2F5]'
-                }`}
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded border text-xs transition-colors disabled:opacity-50 ${hideUnrelated
+                  ? 'bg-[#EAF0FC] border-[#315EBD] text-[#315EBD]'
+                  : 'bg-white border-[#E6E9EF] text-[#171A22] hover:bg-[#F0F2F5]'
+                  }`}
               >
                 {hideUnrelated ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
                 {hideUnrelated ? 'Show all' : 'Focus subgraph'}
@@ -647,8 +619,6 @@ export function KnowledgeGraphPage() {
                 }}
               />
             )}
-
-            {/* Hover Preview Bar */}
             {hoveredLabel && (
               <div className="pointer-events-none absolute bottom-3 left-3 right-3 bg-white/95 border border-[#E6E9EF] rounded px-3 py-1.5 text-xs font-mono text-[#171A22] truncate">
                 {hoveredLabel}
@@ -656,8 +626,6 @@ export function KnowledgeGraphPage() {
             )}
           </div>
         </section>
-
-        {/* Right Inspection Panel */}
         <aside
           aria-label="Entity and fact inspection panel"
           className="lg:col-span-3 bg-white border border-[#E6E9EF] rounded-md p-4 space-y-4 max-h-[650px] overflow-y-auto"
@@ -742,8 +710,6 @@ export function KnowledgeGraphPage() {
                   </div>
                 )}
               </dl>
-
-              {/* Evidence & Provenance */}
               <div className="pt-3 border-t border-[#E6E9EF] space-y-2">
                 <p className="text-xs font-medium text-[#171A22]">
                   Supporting evidence ({selectedFact.evidenceSnippets.length})

@@ -121,11 +121,10 @@ export function TimelinePage() {
                 setAxis('valid');
                 setJumpTimestamp('');
               }}
-              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
-                axis === 'valid'
+              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${axis === 'valid'
                   ? 'bg-white text-[#171A22] shadow-xs'
                   : 'text-[#626B78] hover:text-[#171A22]'
-              }`}
+                }`}
             >
               Valid Time
             </button>
@@ -135,11 +134,10 @@ export function TimelinePage() {
                 setAxis('transaction');
                 setJumpTimestamp('');
               }}
-              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
-                axis === 'transaction'
+              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${axis === 'transaction'
                   ? 'bg-white text-[#171A22] shadow-xs'
                   : 'text-[#626B78] hover:text-[#171A22]'
-              }`}
+                }`}
             >
               Transaction Time
             </button>
@@ -149,7 +147,6 @@ export function TimelinePage() {
 
       {data?.dataMode === 'demonstration' && <DemonstrationNotice compact />}
 
-      {/* Bi-temporal Explanation Bar & Filters */}
       <div className="bg-white border border-[#E6E9EF] rounded-md p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <p className="text-xs text-[#626B78] max-w-2xl">
           <span className="font-medium text-[#171A22]">
@@ -213,12 +210,10 @@ export function TimelinePage() {
 
       {data && (
         <>
-          {/* Horizontal Interactive Timeline & Replay Controls */}
           <section
             aria-label="Horizontal evolution timeline"
             className="bg-white border border-[#E6E9EF] rounded-md p-5 space-y-5"
           >
-            {/* Playback Control Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6E9EF]">
               <div className="flex items-center gap-2">
                 <button
@@ -280,7 +275,6 @@ export function TimelinePage() {
               </div>
             </div>
 
-            {/* Horizontal Scrubbable Track */}
             {filteredEvents.length === 0 ? (
               <EmptyBlock
                 title="No events in date range"
@@ -310,15 +304,13 @@ export function TimelinePage() {
                           className="group flex flex-col items-center text-center focus-visible:outline-none"
                         >
                           <span
-                            className={`w-3.5 h-3.5 rounded-full border-2 border-white transition-transform ${
-                              isCurrent ? 'scale-125 ring-4 ring-[#EAF0FC]' : 'group-hover:scale-110'
-                            }`}
+                            className={`w-3.5 h-3.5 rounded-full border-2 border-white transition-transform ${isCurrent ? 'scale-125 ring-4 ring-[#EAF0FC]' : 'group-hover:scale-110'
+                              }`}
                             style={{ backgroundColor: dotColor }}
                           />
                           <span
-                            className={`mt-2.5 text-[11px] font-mono tabular-nums ${
-                              isCurrent ? 'font-semibold text-[#315EBD]' : 'text-[#626B78]'
-                            }`}
+                            className={`mt-2.5 text-[11px] font-mono tabular-nums ${isCurrent ? 'font-semibold text-[#315EBD]' : 'text-[#626B78]'
+                              }`}
                           >
                             {formatShortDate(ts)}
                           </span>
@@ -334,10 +326,7 @@ export function TimelinePage() {
               </div>
             )}
           </section>
-
-          {/* Two-column Details: Active Event Before/After + Historical Graph Reconstruction */}
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-            {/* Active Event & Before/After Diff */}
             <section
               aria-label="Event before and after comparison"
               className="xl:col-span-5 bg-white border border-[#E6E9EF] rounded-md p-5 space-y-4"
@@ -358,8 +347,6 @@ export function TimelinePage() {
                       {activeEvent.description}
                     </p>
                   </div>
-
-                  {/* Bi-temporal Timestamps */}
                   <dl className="grid grid-cols-2 gap-3 text-xs p-3 bg-[#F7F8FA] border border-[#E6E9EF] rounded-md">
                     <div>
                       <dt className="text-[#929AA6]">Valid time</dt>
@@ -375,7 +362,6 @@ export function TimelinePage() {
                     </div>
                   </dl>
 
-                  {/* Before / After Comparison */}
                   <div className="space-y-2.5">
                     <h3 className="text-xs font-medium text-[#626B78]">Before / After State Diff</h3>
                     <div className="grid grid-cols-1 gap-2.5">
@@ -420,8 +406,6 @@ export function TimelinePage() {
                       </div>
                     </div>
                   </div>
-
-                  {/* Affected Fact IDs & Actions */}
                   <div className="pt-3 border-t border-[#E6E9EF] flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap gap-1.5">
                       {activeEvent.affectedFactIds.map((fid) => (
@@ -453,8 +437,6 @@ export function TimelinePage() {
                 />
               )}
             </section>
-
-            {/* Historical Graph State Reconstruction */}
             <section
               aria-label="Historical graph reconstruction"
               className="xl:col-span-7 bg-white border border-[#E6E9EF] rounded-md p-5 space-y-4"
@@ -521,13 +503,12 @@ export function TimelinePage() {
                             <td className="py-2.5 px-3 text-[#171A22]">{fact.statement}</td>
                             <td className="py-2.5 px-3 whitespace-nowrap">
                               <span
-                                className={`font-mono text-[11px] ${
-                                  fact.bucket === 'Active'
+                                className={`font-mono text-[11px] ${fact.bucket === 'Active'
                                     ? 'text-[#26966D]'
                                     : fact.bucket === 'Contested'
                                       ? 'text-[#C45C62]'
                                       : 'text-[#929AA6]'
-                                }`}
+                                  }`}
                               >
                                 {fact.bucket}
                               </span>

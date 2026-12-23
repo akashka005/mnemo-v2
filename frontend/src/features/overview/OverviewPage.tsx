@@ -79,7 +79,6 @@ export function OverviewPage() {
 
       {data && (
         <>
-          {/* 6 Main Statistics in a clean hairline-divided grid */}
           <section
             aria-label="Key cognitive memory metrics"
             className="bg-[#E6E9EF] border border-[#E6E9EF] rounded-md overflow-hidden grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-[1px]"
@@ -140,8 +139,6 @@ export function OverviewPage() {
               </button>
             ))}
           </section>
-
-          {/* Main Analytical Row: Knowledge Evolution Chart + Memory Health */}
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
             <section
               aria-labelledby="evolution-chart-heading"
@@ -174,11 +171,10 @@ export function OverviewPage() {
                       key={item.id}
                       type="button"
                       onClick={() => setRange(item.id)}
-                      className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap ${
-                        range === item.id
+                      className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap ${range === item.id
                           ? 'bg-white text-[#171A22] shadow-xs'
                           : 'text-[#626B78] hover:text-[#171A22]'
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </button>
@@ -208,8 +204,6 @@ export function OverviewPage() {
                   </label>
                 </div>
               )}
-
-              {/* Explicit non-hue legend */}
               <div className="flex flex-wrap items-center gap-4 pt-4 pb-2 text-xs">
                 <CkeStateLabel state="novel" compact />
                 <CkeStateLabel state="reinforcing" compact />
@@ -285,8 +279,6 @@ export function OverviewPage() {
                 </ResponsiveContainer>
               </div>
             </section>
-
-            {/* Memory Health Section */}
             <section
               aria-labelledby="memory-health-heading"
               className="xl:col-span-4 bg-white border border-[#E6E9EF] rounded-md p-5 flex flex-col justify-between"
@@ -317,21 +309,19 @@ export function OverviewPage() {
                       <div
                         className="bg-[#26966D] h-full"
                         style={{
-                          width: `${
-                            data.stats.totalFacts > 0
+                          width: `${data.stats.totalFacts > 0
                               ? (data.stats.activeFacts / data.stats.totalFacts) * 100
                               : 0
-                          }%`,
+                            }%`,
                         }}
                       />
                       <div
                         className="bg-[#C28B36] h-full"
                         style={{
-                          width: `${
-                            data.stats.totalFacts > 0
+                          width: `${data.stats.totalFacts > 0
                               ? (data.stats.retiredFacts / data.stats.totalFacts) * 100
                               : 0
-                          }%`,
+                            }%`,
                         }}
                       />
                     </div>
@@ -376,8 +366,6 @@ export function OverviewPage() {
               </div>
             </section>
           </div>
-
-          {/* Bottom Row: Recent Evolution Activity + System Health */}
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
             <section
               aria-labelledby="recent-activity-heading"
@@ -456,8 +444,6 @@ export function OverviewPage() {
                 </table>
               </div>
             </section>
-
-            {/* System Health */}
             <section
               aria-labelledby="system-health-heading"
               className="xl:col-span-4 bg-white border border-[#E6E9EF] rounded-md p-5"

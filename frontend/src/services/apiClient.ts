@@ -51,7 +51,6 @@ async function requestJson<T>(
       if (payload?.error) message = payload.error;
       details = payload?.details;
     } catch {
-      // ignore non-json errors
     }
     throw new ApiError(message, res.status, details);
   }

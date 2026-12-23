@@ -21,37 +21,37 @@ const RESOLUTION_ACTIONS: Array<{
   description: string;
   tone: 'primary' | 'neutral' | 'danger';
 }> = [
-  {
-    action: 'accept_incoming',
-    label: 'Accept incoming',
-    description: 'Promote the incoming fact to active and close the existing fact via temporal supersession.',
-    tone: 'primary',
-  },
-  {
-    action: 'retain_existing',
-    label: 'Retain existing',
-    description: 'Keep the existing active fact authoritative and retire the incoming contested claim.',
-    tone: 'neutral',
-  },
-  {
-    action: 'merge_evidence',
-    label: 'Merge evidence',
-    description: 'Combine provenance records from both claims into the existing fact as reinforcing support.',
-    tone: 'neutral',
-  },
-  {
-    action: 'keep_contested',
-    label: 'Keep contested',
-    description: 'Maintain quarantine on both claims pending additional empirical verification.',
-    tone: 'neutral',
-  },
-  {
-    action: 'mark_invalid',
-    label: 'Mark invalid',
-    description: 'Invalidate the incoming claim as erroneous extraction or unreliable source data.',
-    tone: 'danger',
-  },
-];
+    {
+      action: 'accept_incoming',
+      label: 'Accept incoming',
+      description: 'Promote the incoming fact to active and close the existing fact via temporal supersession.',
+      tone: 'primary',
+    },
+    {
+      action: 'retain_existing',
+      label: 'Retain existing',
+      description: 'Keep the existing active fact authoritative and retire the incoming contested claim.',
+      tone: 'neutral',
+    },
+    {
+      action: 'merge_evidence',
+      label: 'Merge evidence',
+      description: 'Combine provenance records from both claims into the existing fact as reinforcing support.',
+      tone: 'neutral',
+    },
+    {
+      action: 'keep_contested',
+      label: 'Keep contested',
+      description: 'Maintain quarantine on both claims pending additional empirical verification.',
+      tone: 'neutral',
+    },
+    {
+      action: 'mark_invalid',
+      label: 'Mark invalid',
+      description: 'Invalidate the incoming claim as erroneous extraction or unreliable source data.',
+      tone: 'danger',
+    },
+  ];
 
 export function ConflictsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -151,7 +151,6 @@ export function ConflictsPage() {
 
       {data?.dataMode === 'demonstration' && <DemonstrationNotice compact />}
 
-      {/* Summary Metrics */}
       {data && (
         <section
           aria-label="Conflict overview statistics"
@@ -194,7 +193,6 @@ export function ConflictsPage() {
 
       {data && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Conflict Queue List */}
           <section
             aria-label="Conflict queue"
             className="xl:col-span-4 bg-white border border-[#E6E9EF] rounded-md overflow-hidden"
@@ -207,9 +205,8 @@ export function ConflictsPage() {
                     key={st}
                     type="button"
                     onClick={() => setStatusFilter(st)}
-                    className={`px-2 py-0.5 text-[11px] font-medium rounded capitalize ${
-                      statusFilter === st ? 'bg-white text-[#171A22]' : 'text-[#626B78]'
-                    }`}
+                    className={`px-2 py-0.5 text-[11px] font-medium rounded capitalize ${statusFilter === st ? 'bg-white text-[#171A22]' : 'text-[#626B78]'
+                      }`}
                   >
                     {st}
                   </button>
@@ -233,20 +230,18 @@ export function ConflictsPage() {
                           setSelectedId(item.id);
                           setSearchParams({ conflictId: item.id });
                         }}
-                        className={`w-full text-left p-4 transition-colors space-y-1.5 ${
-                          selected ? 'bg-[#EAF0FC]/60' : 'bg-white hover:bg-[#F7F8FA]'
-                        }`}
+                        className={`w-full text-left p-4 transition-colors space-y-1.5 ${selected ? 'bg-[#EAF0FC]/60' : 'bg-white hover:bg-[#F7F8FA]'
+                          }`}
                       >
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <span className="font-mono font-medium text-[#315EBD]">{item.id}</span>
                           <span
-                            className={`font-mono text-[11px] capitalize ${
-                              item.status === 'resolved'
-                                ? 'text-[#26966D]'
-                                : item.priority === 'high'
-                                  ? 'text-[#C45C62]'
-                                  : 'text-[#C28B36]'
-                            }`}
+                            className={`font-mono text-[11px] capitalize ${item.status === 'resolved'
+                              ? 'text-[#26966D]'
+                              : item.priority === 'high'
+                                ? 'text-[#C45C62]'
+                                : 'text-[#C28B36]'
+                              }`}
                           >
                             {item.priority} · {item.status}
                           </span>
@@ -270,7 +265,6 @@ export function ConflictsPage() {
             )}
           </section>
 
-          {/* Conflict Detail Comparison View */}
           <section
             aria-label="Conflict detail comparison"
             className="xl:col-span-8 bg-white border border-[#E6E9EF] rounded-md p-6 space-y-6"
@@ -293,9 +287,8 @@ export function ConflictsPage() {
                         ·
                       </span>
                       <span
-                        className={`font-medium capitalize ${
-                          activeConflict.status === 'resolved' ? 'text-[#26966D]' : 'text-[#C45C62]'
-                        }`}
+                        className={`font-medium capitalize ${activeConflict.status === 'resolved' ? 'text-[#26966D]' : 'text-[#C45C62]'
+                          }`}
                       >
                         {activeConflict.status}
                       </span>
@@ -319,10 +312,7 @@ export function ConflictsPage() {
                     </button>
                   )}
                 </div>
-
-                {/* LEFT vs RIGHT Competing Claims */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* LEFT: Existing Fact */}
                   <div className="p-4 border border-[#E6E9EF] rounded-md bg-[#F7F8FA] space-y-3">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-mono font-medium text-[#626B78]">
@@ -365,8 +355,6 @@ export function ConflictsPage() {
                       </div>
                     </dl>
                   </div>
-
-                  {/* RIGHT: Incoming Fact */}
                   <div className="p-4 border border-[#E6E9EF] rounded-md bg-white space-y-3">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-mono font-medium text-[#C45C62]">
@@ -411,7 +399,6 @@ export function ConflictsPage() {
                   </div>
                 </div>
 
-                {/* BELOW: Contradiction Explanation, Evidence, Entities, Context */}
                 <div className="space-y-4">
                   <div>
                     <h3 className="text-xs font-medium text-[#626B78] mb-1.5">
@@ -450,7 +437,6 @@ export function ConflictsPage() {
                     </div>
                   </div>
 
-                  {/* Supporting Evidence Snippets */}
                   <div>
                     <h3 className="text-xs font-medium text-[#626B78] mb-2">
                       Supporting Evidence Audit
@@ -479,7 +465,6 @@ export function ConflictsPage() {
                   </div>
                 </div>
 
-                {/* Resolution Record OR Action Controls */}
                 <div className="pt-5 border-t border-[#E6E9EF]">
                   {activeConflict.resolution ? (
                     <div className="p-4 bg-[#EBF6F1] border border-[#26966D]/25 rounded-md space-y-1.5">
@@ -516,13 +501,12 @@ export function ConflictsPage() {
                               setPendingAction(item.action);
                               setValidationError(null);
                             }}
-                            className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                              item.tone === 'primary'
-                                ? 'bg-[#315EBD] text-white hover:bg-[#274ea1]'
-                                : item.tone === 'danger'
-                                  ? 'bg-white text-[#C45C62] border border-[#C45C62]/40 hover:bg-[#FAF0F1]'
-                                  : 'bg-white text-[#171A22] border border-[#E6E9EF] hover:bg-[#F7F8FA]'
-                            }`}
+                            className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${item.tone === 'primary'
+                              ? 'bg-[#315EBD] text-white hover:bg-[#274ea1]'
+                              : item.tone === 'danger'
+                                ? 'bg-white text-[#C45C62] border border-[#C45C62]/40 hover:bg-[#FAF0F1]'
+                                : 'bg-white text-[#171A22] border border-[#E6E9EF] hover:bg-[#F7F8FA]'
+                              }`}
                           >
                             {item.label}
                           </button>
@@ -541,8 +525,6 @@ export function ConflictsPage() {
           </section>
         </div>
       )}
-
-      {/* Explicit Confirmation Dialog */}
       {pendingAction && activeConflict && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"

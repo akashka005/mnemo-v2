@@ -79,8 +79,6 @@ export function ExperimentsPage() {
           onRetry={() => refetch()}
         />
       )}
-
-      {/* Side-by-Side Run Comparison Panel */}
       {comparedRuns.length === 2 && comparedRuns[0].metrics && comparedRuns[1].metrics && (
         <section
           aria-label="Experiment comparison matrix"
@@ -132,8 +130,7 @@ export function ExperimentsPage() {
                       <td className="py-2 px-3 text-right">{a}</td>
                       <td className="py-2 px-3 text-right">{b}</td>
                       <td
-                        className={`py-2 px-3 text-right font-medium ${
-                          delta === 0
+                        className={`py-2 px-3 text-right font-medium ${delta === 0
                             ? 'text-[#929AA6]'
                             : key === 'staleFactErrorRate' || key === 'updateLatencyMs'
                               ? delta < 0
@@ -142,7 +139,7 @@ export function ExperimentsPage() {
                               : delta > 0
                                 ? 'text-[#26966D]'
                                 : 'text-[#C45C62]'
-                        }`}
+                          }`}
                       >
                         {delta > 0 ? `+${delta}` : delta}
                       </td>
@@ -154,8 +151,6 @@ export function ExperimentsPage() {
           </div>
         </section>
       )}
-
-      {/* Experiments Ledger */}
       {data && (
         <section
           aria-label="Experiment runs ledger"

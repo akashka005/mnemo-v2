@@ -119,18 +119,14 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-[#F7F8FA] text-[#171A22] flex">
-      {/* Desktop Collapsible Left Navigation Rail */}
       <aside
         aria-label="Primary workspace navigation"
-        className={`hidden lg:flex flex-col shrink-0 bg-white border-r border-[#E6E9EF] sticky top-0 h-screen transition-[width] duration-200 ${
-          sidebarCollapsed ? 'w-[68px]' : 'w-[252px]'
-        }`}
-      >
-        {/* Top brand lockup */}
-        <div
-          className={`h-14 border-b border-[#E6E9EF] flex items-center ${
-            sidebarCollapsed ? 'justify-center px-2' : 'justify-between gap-2 px-4'
+        className={`hidden lg:flex flex-col shrink-0 bg-white border-r border-[#E6E9EF] sticky top-0 h-screen transition-[width] duration-200 ${sidebarCollapsed ? 'w-[68px]' : 'w-[252px]'
           }`}
+      >
+        <div
+          className={`h-14 border-b border-[#E6E9EF] flex items-center ${sidebarCollapsed ? 'justify-center px-2' : 'justify-between gap-2 px-4'
+            }`}
         >
           <NavLink
             to="/overview"
@@ -158,8 +154,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </button>
           )}
         </div>
-
-        {/* Dedicated centered expand control when collapsed */}
         {sidebarCollapsed && (
           <div className="px-2.5 pt-2.5 pb-1 flex justify-center">
             <button
@@ -173,12 +167,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             </button>
           </div>
         )}
-
-        {/* Navigation Sections */}
         <nav
-          className={`flex-1 overflow-y-auto px-2.5 ${
-            sidebarCollapsed ? 'py-2 space-y-3' : 'py-4 space-y-5'
-          }`}
+          className={`flex-1 overflow-y-auto px-2.5 ${sidebarCollapsed ? 'py-2 space-y-3' : 'py-4 space-y-5'
+            }`}
         >
           {NAV_GROUPS.map((group, groupIdx) => (
             <div
@@ -202,14 +193,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                         title={sidebarCollapsed ? item.label : undefined}
                         aria-label={sidebarCollapsed ? item.label : undefined}
                         className={({ isActive }) =>
-                          `flex items-center rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
-                            sidebarCollapsed
-                              ? 'justify-center h-9 w-10 mx-auto'
-                              : 'gap-2.5 px-2.5 py-2'
-                          } ${
-                            isActive
-                              ? 'bg-[#EAF0FC] text-[#315EBD]'
-                              : 'text-[#626B78] hover:text-[#171A22] hover:bg-[#F7F8FA]'
+                          `flex items-center rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${sidebarCollapsed
+                            ? 'justify-center h-9 w-10 mx-auto'
+                            : 'gap-2.5 px-2.5 py-2'
+                          } ${isActive
+                            ? 'bg-[#EAF0FC] text-[#315EBD]'
+                            : 'text-[#626B78] hover:text-[#171A22] hover:bg-[#F7F8FA]'
                           }`
                         }
                       >
@@ -223,8 +212,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           ))}
         </nav>
-
-        {/* Bottom System Connection Status & Profile */}
         <div className="border-t border-[#E6E9EF] p-3 space-y-2.5 bg-[#F7F8FA]/60">
           {!sidebarCollapsed ? (
             <>
@@ -254,8 +241,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </div>
       </aside>
-
-      {/* Mobile Navigation Drawer */}
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div
@@ -293,10 +278,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                             to={item.to}
                             onClick={() => setMobileNavOpen(false)}
                             className={({ isActive }) =>
-                              `flex items-center gap-2.5 px-2.5 py-2.5 rounded-md text-sm font-medium ${
-                                isActive
-                                  ? 'bg-[#EAF0FC] text-[#315EBD]'
-                                  : 'text-[#626B78] hover:bg-[#F7F8FA] hover:text-[#171A22]'
+                              `flex items-center gap-2.5 px-2.5 py-2.5 rounded-md text-sm font-medium ${isActive
+                                ? 'bg-[#EAF0FC] text-[#315EBD]'
+                                : 'text-[#626B78] hover:bg-[#F7F8FA] hover:text-[#171A22]'
                               }`
                             }
                           >
@@ -313,8 +297,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
       )}
-
-      {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
         {/* Top Bar */}
         <header className="sticky top-0 z-30 h-14 bg-white border-b border-[#E6E9EF] px-4 lg:px-6 flex items-center justify-between gap-4">
@@ -337,7 +319,6 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            {/* Global Search Trigger */}
             <button
               type="button"
               onClick={() => setGlobalSearchOpen(true)}
@@ -348,16 +329,12 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="hidden sm:inline">Search memory...</span>
               <kbd className="hidden md:inline font-mono text-[10px] text-[#929AA6] pl-2">⌘K</kbd>
             </button>
-
-            {/* System Health Quick Indicator */}
             <div
               className="hidden md:flex items-center gap-2 px-2.5 py-1.5 text-xs border border-[#E6E9EF] rounded-md bg-white whitespace-nowrap"
             >
               <span className="text-[#929AA6]">System:</span>
               <ServiceStatusLabel status={overallHealth} compact />
             </div>
-
-            {/* Notifications */}
             <div className="relative">
               <button
                 type="button"
@@ -399,9 +376,8 @@ export function AppShell({ children }: { children: ReactNode }) {
                             setNotifOpen(false);
                             navigate(n.route);
                           }}
-                          className={`w-full text-left px-3.5 py-2.5 hover:bg-[#F7F8FA] transition-colors ${
-                            !n.read ? 'bg-[#EAF0FC]/30' : ''
-                          }`}
+                          className={`w-full text-left px-3.5 py-2.5 hover:bg-[#F7F8FA] transition-colors ${!n.read ? 'bg-[#EAF0FC]/30' : ''
+                            }`}
                         >
                           <p className="text-xs font-medium text-[#171A22]">{n.title}</p>
                           <p className="text-[11px] text-[#626B78] mt-0.5 line-clamp-2">{n.detail}</p>
@@ -414,14 +390,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         </header>
-
-        {/* Page Content */}
         <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24 lg:pb-8">
           {children}
         </main>
       </div>
-
-      {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile quick navigation"
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E6E9EF] grid grid-cols-5 h-14"
@@ -433,8 +405,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${
-                  isActive ? 'text-[#315EBD]' : 'text-[#626B78]'
+                `flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium ${isActive ? 'text-[#315EBD]' : 'text-[#626B78]'
                 }`
               }
             >

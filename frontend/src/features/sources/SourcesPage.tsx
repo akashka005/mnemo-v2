@@ -64,7 +64,6 @@ export function SourcesPage() {
 
       {data && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Source Table */}
           <section
             aria-label="Ingested sources table"
             className="xl:col-span-7 bg-white border border-[#E6E9EF] rounded-md overflow-hidden"
@@ -87,9 +86,8 @@ export function SourcesPage() {
                     return (
                       <tr
                         key={src.id}
-                        className={`transition-colors ${
-                          selected ? 'bg-[#EAF0FC]/50' : 'hover:bg-[#F7F8FA]'
-                        }`}
+                        className={`transition-colors ${selected ? 'bg-[#EAF0FC]/50' : 'hover:bg-[#F7F8FA]'
+                          }`}
                       >
                         <td className="py-3 px-3.5 font-mono whitespace-nowrap">
                           <button
@@ -123,13 +121,12 @@ export function SourcesPage() {
                         </td>
                         <td className="py-3 px-3.5 whitespace-nowrap">
                           <span
-                            className={`font-mono text-[11px] capitalize ${
-                              src.extractionStatus === 'completed'
+                            className={`font-mono text-[11px] capitalize ${src.extractionStatus === 'completed'
                                 ? 'text-[#26966D]'
                                 : src.extractionStatus === 'failed'
                                   ? 'text-[#C45C62]'
                                   : 'text-[#C28B36]'
-                            }`}
+                              }`}
                           >
                             {src.extractionStatus}
                           </span>
@@ -147,8 +144,6 @@ export function SourcesPage() {
               </table>
             </div>
           </section>
-
-          {/* Source Inspector */}
           <aside
             aria-label="Selected source provenance inspector"
             className="xl:col-span-5 bg-white border border-[#E6E9EF] rounded-md p-5 space-y-4"

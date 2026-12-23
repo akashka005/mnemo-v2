@@ -62,7 +62,6 @@ export function PlaygroundPage() {
         subtitle="Query MNEMO's cognitive memory graph with explicit evidence, temporal context, and conflict disclosure."
       />
 
-      {/* Query Composer Bar */}
       <section aria-label="Memory query composer" className="bg-white border border-[#E6E9EF] rounded-md p-5 space-y-4">
         <form
           onSubmit={(e) => {
@@ -121,7 +120,6 @@ export function PlaygroundPage() {
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        {/* Left: Query History */}
         <aside
           aria-label="Recent query history"
           className="xl:col-span-3 bg-white border border-[#E6E9EF] rounded-md overflow-hidden"
@@ -140,11 +138,10 @@ export function PlaygroundPage() {
                   <button
                     type="button"
                     onClick={() => setActiveResult(item)}
-                    className={`w-full text-left p-3.5 text-xs transition-colors ${
-                      activeResult?.id === item.id
+                    className={`w-full text-left p-3.5 text-xs transition-colors ${activeResult?.id === item.id
                         ? 'bg-[#EAF0FC]/60 text-[#315EBD]'
                         : 'hover:bg-[#F7F8FA] text-[#171A22]'
-                    }`}
+                      }`}
                   >
                     <p className="font-medium line-clamp-2">{item.query}</p>
                     <p className="text-[11px] font-mono text-[#929AA6] mt-1 tabular-nums">
@@ -157,7 +154,6 @@ export function PlaygroundPage() {
           )}
         </aside>
 
-        {/* Center: Response & Unresolved Conflicts */}
         <section
           aria-label="Cognitive memory response"
           className="xl:col-span-5 bg-white border border-[#E6E9EF] rounded-md p-5 space-y-5"
@@ -205,8 +201,6 @@ export function PlaygroundPage() {
                   </dd>
                 </div>
               </dl>
-
-              {/* Unresolved Conflicts Disclosure */}
               {activeResult.unresolvedConflicts.length > 0 && (
                 <div className="p-4 bg-[#FAF0F1] border border-[#C45C62]/30 rounded-md space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -234,8 +228,6 @@ export function PlaygroundPage() {
                   </ul>
                 </div>
               )}
-
-              {/* Source References */}
               <div className="pt-3 border-t border-[#E6E9EF] space-y-2">
                 <h3 className="text-xs font-medium text-[#626B78]">
                   Source References ({activeResult.sourceReferences.length})
@@ -274,8 +266,6 @@ export function PlaygroundPage() {
             />
           )}
         </section>
-
-        {/* Right: Retrieved Knowledge & Expandable Evidence Panel */}
         <section
           aria-label="Retrieved supporting facts"
           className="xl:col-span-4 bg-white border border-[#E6E9EF] rounded-md p-5 space-y-3"

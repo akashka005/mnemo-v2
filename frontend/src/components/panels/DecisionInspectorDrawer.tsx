@@ -79,7 +79,6 @@ export function DecisionInspectorDrawer() {
               )}
               {data && (
                 <>
-                  {/* 5. CKE Classification summary strip */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pb-5 border-b border-[#E6E9EF]">
                     <div>
                       <p className="text-xs text-[#929AA6]">Classification</p>
@@ -106,8 +105,6 @@ export function DecisionInspectorDrawer() {
                       </p>
                     </div>
                   </div>
-
-                  {/* 1 & 2. Incoming vs Existing Comparison */}
                   <section aria-labelledby="sec-comparison">
                     <h3 id="sec-comparison" className="text-xs font-medium text-[#626B78] mb-3">
                       1–2. Incoming Knowledge &amp; Existing Matching Knowledge
@@ -140,8 +137,6 @@ export function DecisionInspectorDrawer() {
                       </div>
                     </div>
                   </section>
-
-                  {/* 4. Semantic Comparison */}
                   <section aria-labelledby="sec-semantic">
                     <h3 id="sec-semantic" className="text-xs font-medium text-[#626B78] mb-3">
                       3–4. Semantic &amp; Temporal Comparison
@@ -167,8 +162,6 @@ export function DecisionInspectorDrawer() {
                       </div>
                     </div>
                   </section>
-
-                  {/* 6. Auditable Decision Rationale */}
                   <section aria-labelledby="sec-rationale">
                     <h3 id="sec-rationale" className="text-xs font-medium text-[#626B78] mb-2">
                       5–6. Policy Explanation &amp; Decision Rationale
@@ -177,8 +170,6 @@ export function DecisionInspectorDrawer() {
                       {data.decision.rationale}
                     </p>
                   </section>
-
-                  {/* 3. Evidence Considered */}
                   <section aria-labelledby="sec-evidence">
                     <h3 id="sec-evidence" className="text-xs font-medium text-[#626B78] mb-2">
                       Evidence Considered ({data.decision.evidenceConsidered.length})
@@ -199,8 +190,6 @@ export function DecisionInspectorDrawer() {
                       ))}
                     </div>
                   </section>
-
-                  {/* 7 & 8. Proposed & Executed Graph Mutations */}
                   <section aria-labelledby="sec-mutations">
                     <h3 id="sec-mutations" className="text-xs font-medium text-[#626B78] mb-2">
                       7–8. Proposed &amp; Executed Graph Mutation
@@ -239,8 +228,6 @@ export function DecisionInspectorDrawer() {
                       )}
                     </div>
                   </section>
-
-                  {/* 9. Provenance & Navigation */}
                   <section aria-labelledby="sec-provenance">
                     <h3 id="sec-provenance" className="text-xs font-medium text-[#626B78] mb-2">
                       9. Provenance
@@ -280,8 +267,6 @@ export function DecisionInspectorDrawer() {
                       </div>
                     </div>
                   </section>
-
-                  {/* 10. Historical Audit Record */}
                   <section aria-labelledby="sec-audit">
                     <h3 id="sec-audit" className="text-xs font-medium text-[#626B78] mb-2">
                       10. Historical Record

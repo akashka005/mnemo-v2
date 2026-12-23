@@ -43,8 +43,6 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
-
-/* Subtle restrained scrollbars for workspace panels */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
