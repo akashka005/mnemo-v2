@@ -7,17 +7,14 @@ import type { PlaygroundQueryResult } from '../../types/mnemo';
 import { formatPercent, formatShortDate, formatUtcTimestamp } from '../../utils/format';
 import {
   CkeStateLabel,
-  DemonstrationNotice,
   EmptyBlock,
   PageHeader,
 } from '../../components/ui/CkePrimitives';
 
 const EXAMPLE_QUERIES = [
-  'What do we currently know about MNEMO v2 Engine?',
-  'What changed about MNEMO observed update latency?',
-  'What did MNEMO believe last month about update latency?',
-  'Which sources support LongMemEval-S?',
-  'Are there conflicting facts about default encoders or clusters?',
+  'Where is Apex Labs headquartered?',
+  'Where was Apex Labs headquartered in 2024?',
+  'Are there any unresolved conflicts in memory?',
 ];
 
 export function PlaygroundPage() {
@@ -63,11 +60,6 @@ export function PlaygroundPage() {
         breadcrumb="Workspace / Memory Playground"
         title="Memory Playground"
         subtitle="Query MNEMO's cognitive memory graph with explicit evidence, temporal context, and conflict disclosure."
-      />
-
-      <DemonstrationNotice
-        compact
-        message="Memory Playground runs structured graph retrieval against the local demonstration corpus without fabricating external LLM certainty."
       />
 
       {/* Query Composer Bar */}
