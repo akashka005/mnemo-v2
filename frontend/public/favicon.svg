@@ -1,0 +1,14 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#171A22" />
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#2D3342" stroke-width="2" />
+  <!-- Cognitive graph edges -->
+  <path d="M21 23L43 21M21 23L32 45M43 21L32 45" stroke="#8C96A8" stroke-width="3.2" stroke-linecap="round" />
+  <!-- CKE state nodes: Novel (blue), Reinforcing (emerald), Superseding (amber) -->
+  <circle cx="21" cy="23" r="6.5" fill="#4C7EF3" />
+  <circle cx="43" cy="21" r="6.5" fill="#2FB984" />
+  <circle cx="32" cy="45" r="6.5" fill="#E0A444" />
+  <!-- Subtle inner highlights -->
+  <circle cx="19.5" cy="21.5" r="1.8" fill="#B8CEFF" opacity="0.7" />
+  <circle cx="41.5" cy="19.5" r="1.8" fill="#A6F0D3" opacity="0.7" />
+  <circle cx="30.5" cy="43.5" r="1.8" fill="#FBE0AF" opacity="0.7" />
+</svg>
