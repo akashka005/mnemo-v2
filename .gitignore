@@ -53,3 +53,9 @@ Thumbs.db
 *.log
 logs/
 data/
+
+# Node / Frontend
+node_modules/
+dist/
+.npm-cache/
+.tmp/
