@@ -197,7 +197,19 @@ npm run dev
 
 Open **http://127.0.0.1:5173** — Vite automatically proxies `/api` and `/health` to `http://127.0.0.1:8000`.
 
-### 3. Neo4j Persistence (Optional)
+### 3. Deploy to Vercel (Frontend + FastAPI Backend)
+
+This repo is preconfigured for **Vercel Services (Beta)** via root [`vercel.json`](vercel.json), deploying the Vite frontend (`frontend/`) and FastAPI backend (`backend/app/main.py`) together in a single Vercel project with automatic `/api/*` and `/health` routing:
+
+1. Import `akashka005/mnemo-v2` in the [Vercel Dashboard](https://vercel.com/new) (leave Root Directory as repo root `.`).
+2. Add Environment Variables:
+   - `GROQ_API_KEY` — your Groq API key
+   - `GROQ_MODEL` — `openai/gpt-oss-120b` (or `openai/gpt-oss-20b` / `qwen/qwen3.8-27b`)
+   - `MNEMO_ENV` — `production`
+   - `MNEMO_STORAGE_BACKEND` — `memory` (or `neo4j` with `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` for Neo4j AuraDB persistence across serverless invocations)
+3. Click **Deploy**.
+
+### 4. Neo4j Persistence (Optional)
 
 When running Neo4j 5.x locally or in Docker, set `MNEMO_STORAGE_BACKEND=neo4j` and `NEO4J_URI` / `NEO4J_USER` / `NEO4J_PASSWORD` in `backend/.env`, then initialize constraints, indexes, and the native vector index:
 
