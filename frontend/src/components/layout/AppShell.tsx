@@ -16,7 +16,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
-  User,
   X,
 } from 'lucide-react';
 import { mnemoApi } from '../../services/apiClient';
@@ -95,7 +94,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const markAllNotificationsRead = useUiStore((s) => s.markAllNotificationsRead);
 
   const [notifOpen, setNotifOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -111,8 +109,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   const currentWorkspace = 'MNEMO v2 Cognitive Lab';
-  const currentOperator = 'Research Lead';
-  const operatorRole = 'Cognitive Memory Engine';
   const pageTitle = ROUTE_TITLES[location.pathname] || 'Workspace';
 
   const overallHealth = apiService?.status === 'online' && neo4jService?.status === 'online'
@@ -244,7 +240,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
               <div className="pt-2 border-t border-[#E6E9EF]">
                 <p className="text-xs font-medium text-[#171A22] truncate">{currentWorkspace}</p>
-                <p className="text-[11px] text-[#929AA6] truncate">{currentOperator}</p>
               </div>
             </>
           ) : (
@@ -366,10 +361,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="relative">
               <button
                 type="button"
-                onClick={() => {
-                  setNotifOpen((v) => !v);
-                  setProfileOpen(false);
-                }}
+                onClick={() => setNotifOpen((v) => !v)}
                 aria-label={`Notifications (${unreadCount} unread)`}
                 aria-expanded={notifOpen}
                 className="relative p-2 text-[#626B78] hover:text-[#171A22] hover:bg-[#F7F8FA] rounded-md transition-colors"
@@ -417,43 +409,6 @@ export function AppShell({ children }: { children: ReactNode }) {
                       </li>
                     ))}
                   </ul>
-                </div>
-              )}
-            </div>
-
-            {/* Operator Profile Menu */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setProfileOpen((v) => !v);
-                  setNotifOpen(false);
-                }}
-                aria-label="Workspace profile menu"
-                aria-expanded={profileOpen}
-                className="flex items-center gap-2 pl-2 pr-2.5 py-1.5 rounded-md border border-[#E6E9EF] hover:bg-[#F7F8FA] transition-colors text-xs whitespace-nowrap"
-              >
-                <User className="w-3.5 h-3.5 text-[#626B78]" />
-                <span className="hidden sm:inline font-medium text-[#171A22]">{currentOperator}</span>
-              </button>
-
-              {profileOpen && (
-                <div className="absolute right-0 mt-1.5 w-60 bg-white border border-[#E6E9EF] rounded-md shadow-md z-40 py-2">
-                  <div className="px-3.5 py-2 border-b border-[#E6E9EF]">
-                    <p className="text-xs font-semibold text-[#171A22]">{currentOperator}</p>
-                    <p className="text-[11px] text-[#626B78]">{operatorRole}</p>
-                    <p className="text-[11px] font-mono text-[#929AA6] mt-0.5">{currentWorkspace}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setProfileOpen(false);
-                      navigate('/sources');
-                    }}
-                    className="w-full text-left px-3.5 py-2 text-xs text-[#171A22] hover:bg-[#F7F8FA]"
-                  >
-                    Provenance &amp; Ingestion Audit
-                  </button>
                 </div>
               )}
             </div>
