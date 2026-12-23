@@ -1,7 +1,4 @@
-"""Parameterized Cypher queries for the MNEMO v2 temporal knowledge graph."""
-
 from __future__ import annotations
-
 UPSERT_ENTITY = """
 MERGE (e:Entity {entity_id: $entity_id})
 SET e.name = $name,

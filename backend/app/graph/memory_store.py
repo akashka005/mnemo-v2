@@ -1,16 +1,8 @@
-"""Thread-safe in-memory cognitive graph store for local dev, benchmarks, and tests.
-
-Preserves the exact node and relationship semantics of the Neo4j graph model and supports
-copy-on-write transactional rollback if a graph mutation fails midway.
-"""
-
 from __future__ import annotations
-
 import copy
 import threading
 from contextlib import contextmanager
 from typing import Dict, Iterator, List, Optional, Tuple
-
 from app.schemas.conflict import ConflictRecord
 from app.schemas.decision import DecisionRecord
 from app.schemas.entity import EntityRecord
@@ -20,8 +12,6 @@ from app.schemas.timeline import EventRecord
 
 
 class InMemoryGraphStore:
-    """In-memory graph database mirroring MNEMO's Neo4j schema."""
-
     def __init__(self) -> None:
         self._lock = threading.RLock()
         self.entities: Dict[str, EntityRecord] = {}
@@ -32,11 +22,9 @@ class InMemoryGraphStore:
         self.events: Dict[str, EventRecord] = {}
         self.event_order: List[str] = []
         self.idempotency_keys: Dict[str, Dict] = {}
-        # Adjacency edges: (source_id, rel_type, target_id)
         self.edges: List[Tuple[str, str, str]] = []
 
     def clear(self) -> None:
-        """Reset all stored nodes, edges, and idempotency records."""
         with self._lock:
             self.entities.clear()
             self.facts.clear()
@@ -50,7 +38,6 @@ class InMemoryGraphStore:
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
-        """Atomic transaction guard: restores full store state on unhandled exceptions."""
         with self._lock:
             snapshot = (
                 copy.deepcopy(self.entities),

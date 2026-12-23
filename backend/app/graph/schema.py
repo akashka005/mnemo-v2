@@ -1,12 +1,4 @@
-"""Neo4j graph schema DDL: constraints, indexes, and vector index definitions.
-
-Matches the MNEMO v2 graph model (v2.md Section 5):
-Nodes: Entity, Fact, Source, Decision, Conflict, Event
-Relationships: SUBJECT_OF, OBJECT_OF, SUPPORTED_BY, CREATED_BY, EVOLVES, CONFLICTS_WITH, SUPERSEDED_BY, RECORDED_EVENT
-"""
-
 from __future__ import annotations
-
 from typing import List
 
 CONSTRAINT_QUERIES: List[str] = [
@@ -33,7 +25,6 @@ INDEX_QUERIES: List[str] = [
 
 
 def vector_index_query(dimension: int = 384) -> str:
-    """Return the Cypher DDL for Neo4j 5.x native vector index on Fact embeddings."""
     return (
         "CREATE VECTOR INDEX fact_embedding_idx IF NOT EXISTS "
         "FOR (f:Fact) ON (f.embedding) "
@@ -42,5 +33,4 @@ def vector_index_query(dimension: int = 384) -> str:
 
 
 def all_schema_queries(embedding_dimension: int = 384) -> List[str]:
-    """Return all schema initialization statements in execution order."""
     return [*CONSTRAINT_QUERIES, *INDEX_QUERIES, vector_index_query(embedding_dimension)]

@@ -1,7 +1,4 @@
-"""Graph repositories providing a clean persistence boundary over InMemoryGraphStore & Neo4j."""
-
 from __future__ import annotations
-
 import json
 import logging
 from contextlib import contextmanager
@@ -23,17 +20,10 @@ logger = logging.getLogger(__name__)
 
 
 def canonicalize_name(name: str) -> str:
-    """Normalize an entity name for case-insensitive resolution."""
     return " ".join(name.strip().lower().split())
 
 
 class GraphRepository:
-    """Unified repository for all MNEMO v2 graph nodes and relationships.
-
-    Uses `InMemoryGraphStore` as the fast local/test store and optionally mirrors every
-    write to Neo4j when a `Neo4jClient` is attached (`MNEMO_STORAGE_BACKEND=neo4j`).
-    """
-
     def __init__(
         self,
         store: Optional[InMemoryGraphStore] = None,
@@ -44,12 +34,10 @@ class GraphRepository:
 
     @contextmanager
     def transaction(self) -> Iterator[None]:
-        """Run a multi-step graph mutation atomically."""
         with self.store.transaction():
             yield
 
     def health(self) -> Dict[str, Any]:
-        """Return storage diagnostics."""
         if self.neo4j is not None:
             connected = self.neo4j.verify_connectivity()
             return {"backend": "neo4j", "connected": connected}
@@ -66,15 +54,12 @@ class GraphRepository:
             },
         }
 
-    # --- Entities ---
-
     def resolve_or_create_entity(
         self,
         name: str,
         entity_type: str = "Concept",
         aliases: Optional[List[str]] = None,
     ) -> EntityRecord:
-        """Find an existing entity by canonical name or alias, otherwise create one."""
         canonical = canonicalize_name(name)
         for existing in self.store.entities.values():
             if existing.canonical_name == canonical or canonical in [
@@ -102,7 +87,6 @@ class GraphRepository:
         return self.store.entities.get(entity_id)
 
     def find_entities_by_text(self, text: str) -> List[EntityRecord]:
-        """Return entities whose canonical name or aliases appear inside `text`."""
         lowered = canonicalize_name(text)
         matches: List[EntityRecord] = []
         for entity in self.store.entities.values():
@@ -131,8 +115,6 @@ class GraphRepository:
                 "updated_at": entity.updated_at.isoformat(),
             },
         )
-
-    # --- Sources ---
 
     def save_source(self, source: SourceRecord) -> SourceRecord:
         self.store.sources[source.source_id] = source
@@ -168,8 +150,6 @@ class GraphRepository:
     def list_sources(self, limit: int = 50, offset: int = 0) -> List[SourceRecord]:
         ordered = sorted(self.store.sources.values(), key=lambda s: s.ingested_at, reverse=True)
         return ordered[offset : offset + limit]
-
-    # --- Facts ---
 
     def save_fact(self, fact: FactRecord) -> FactRecord:
         self.store.facts[fact.fact_id] = fact
@@ -220,7 +200,6 @@ class GraphRepository:
         return self.store.facts.get(fact_id)
 
     def delete_fact_hard(self, fact_id: str) -> None:
-        """Used only for test cleanup; production operations preserve history."""
         self.store.facts.pop(fact_id, None)
 
     def list_facts(
@@ -265,7 +244,6 @@ class GraphRepository:
         return results
 
     def find_facts_for_entities(self, entity_ids: List[str], max_hops: int = 2) -> List[FactRecord]:
-        """Multi-hop graph traversal starting from seed entity IDs."""
         visited_entities = set(entity_ids)
         frontier = list(entity_ids)
         found_fact_ids: set[str] = set()
@@ -292,8 +270,6 @@ class GraphRepository:
         if fact is not None:
             fact.retrieval_count += 1
             fact.last_retrieved_at = utc_now()
-
-    # --- Decisions ---
 
     def save_decision(self, decision: DecisionRecord) -> DecisionRecord:
         self.store.decisions[decision.decision_id] = decision
@@ -344,8 +320,6 @@ class GraphRepository:
         for d in self.store.decisions.values():
             dist[d.selected_state.value] = dist.get(d.selected_state.value, 0) + 1
         return dist
-
-    # --- Conflicts ---
 
     def save_conflict(self, conflict: ConflictRecord) -> ConflictRecord:
         self.store.conflicts[conflict.conflict_id] = conflict
@@ -401,8 +375,6 @@ class GraphRepository:
             and (c.existing_fact_id in id_set or c.incoming_fact_id in id_set)
         ]
 
-    # --- Events ---
-
     def save_event(self, event: EventRecord) -> EventRecord:
         if event.event_id not in self.store.events:
             self.store.event_order.append(event.event_id)
@@ -451,9 +423,6 @@ class GraphRepository:
         if not ascending:
             ordered = list(reversed(ordered))
         return ordered[offset : offset + limit]
-
-    # --- Idempotency ---
-
     def get_idempotency_result(self, key: str) -> Optional[Dict[str, Any]]:
         return self.store.idempotency_keys.get(key)
 
