@@ -1,0 +1,8 @@
+{
+  "name": "MNEMO Studio",
+  "description": "Interactive research and cognitive memory observability interface for MNEMO v2, a Self-Evolving Cognitive Knowledge Engine.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
