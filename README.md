@@ -258,8 +258,6 @@ npm run build
 
 ## Architecture & Research Specification
 
-For the full research methodology, hypotheses (H1–H6), ablation design, and long-term roadmap, see [v2.md](v2.md).
-
 ---
 
 <div align="center">
