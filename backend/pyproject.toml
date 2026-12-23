@@ -6,8 +6,17 @@ build-backend = "setuptools.build_meta"
 name = "mnemo-v2-backend"
 version = "2.0.0"
 description = "MNEMO v2 — Self-Evolving Cognitive Knowledge Engine Backend"
-readme = "../v2.md"
 requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.111.0,<1.0.0",
+    "uvicorn[standard]>=0.30.0,<1.0.0",
+    "pydantic>=2.7.0,<3.0.0",
+    "pydantic-settings>=2.3.0,<3.0.0",
+    "neo4j>=5.20.0,<7.0.0",
+    "groq>=0.9.0,<1.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
