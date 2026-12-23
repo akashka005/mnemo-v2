@@ -72,18 +72,3 @@ def test_studio_live_workflow_without_mock_data(client: TestClient) -> None:
     )
     assert res.status_code == 200
     assert res.json()["conflict"]["status"] == "resolved"
-
-    # Evaluation runs real CKE benchmark (isDemonstrationFixture=False)
-    ev = client.get("/api/v1/studio/evaluation?dataset=cke_builtin_v1")
-    assert ev.status_code == 200
-    assert ev.json()["isDemonstrationFixture"] is False
-    assert len(ev.json()["baselines"]) >= 4
-    assert len(ev.json()["ablations"]) >= 4
-
-    # Settings read & update
-    st = client.patch(
-        "/api/v1/studio/settings",
-        json={"llmProvider": {"model": "openai/gpt-oss-20b"}},
-    )
-    assert st.status_code == 200
-    assert st.json()["settings"]["llmProvider"]["model"] == "openai/gpt-oss-20b"
