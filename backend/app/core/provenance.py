@@ -1,22 +1,15 @@
-"""Provenance tracking and audit chain assembly (v2.md Section 5.5)."""
-
 from __future__ import annotations
-
 from typing import List
-
 from app.exceptions import NotFoundError
 from app.graph.repositories import GraphRepository
 from app.schemas.fact import FactProvenanceChain, FactRecord
 
 
 class ProvenanceService:
-    """Constructs complete auditable provenance chains for stored facts."""
-
     def __init__(self, repo: GraphRepository) -> None:
         self.repo = repo
 
     def get_fact_provenance(self, fact_id: str) -> FactProvenanceChain:
-        """Assemble sources, CKE decisions, evolution events, conflicts, and supersession chain."""
         fact = self.repo.get_fact(fact_id)
         if fact is None:
             raise NotFoundError("Fact", fact_id)
@@ -58,8 +51,6 @@ class ProvenanceService:
         )
 
     def _trace_supersession_chain(self, fact: FactRecord) -> List[str]:
-        """Trace forward and backward supersession links for a fact."""
-        # Trace backwards to earliest predecessor
         predecessors: List[str] = []
         current_id = fact.fact_id
         visited = {current_id}
@@ -75,8 +66,6 @@ class ProvenanceService:
             current_id = prev.fact_id
 
         predecessors.reverse()
-
-        # Trace forwards to latest successor
         successors: List[str] = []
         cursor = fact
         while cursor.superseded_by and cursor.superseded_by not in visited:
@@ -90,7 +79,6 @@ class ProvenanceService:
         return [*predecessors, fact.fact_id, *successors]
 
     def provenance_completeness_ratio(self) -> float:
-        """Compute fraction of facts that have complete source + decision provenance."""
         facts = list(self.repo.store.facts.values())
         if not facts:
             return 1.0

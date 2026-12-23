@@ -1,15 +1,7 @@
-"""Selective Forgetting / Archival & Retirement engine (v2.md Section 8).
-
-Retires low-value or redundant facts without destroying historical evidence or provenance.
-Protects unresolved conflicts, high-centrality/historically significant facts, and provenance.
-"""
-
 from __future__ import annotations
-
 import math
 from datetime import datetime
 from typing import List, Optional
-
 from app.core.temporal import ensure_utc
 from app.graph.repositories import GraphRepository
 from app.schemas.common import EventType, FactStatus, utc_now
@@ -23,13 +15,10 @@ from app.schemas.timeline import EventRecord
 
 
 class SelectiveForgettingService:
-    """Computes retention priority and archives eligible low-value facts."""
-
     def __init__(self, repo: GraphRepository) -> None:
         self.repo = repo
 
     def compute_retention_score(self, fact: FactRecord, now: Optional[datetime] = None) -> float:
-        """Compute retention priority in [0, 1] using frequency, confidence, age, and graph centrality."""
         now_utc = ensure_utc(now) if now else utc_now()
         age_days = max(0.0, (now_utc - ensure_utc(fact.recorded_at)).total_seconds() / 86400.0)
         recency_score = math.exp(-age_days / 365.0)
@@ -62,7 +51,6 @@ class SelectiveForgettingService:
         return None
 
     def run(self, request: ForgettingRunRequest) -> ForgettingRunResponse:
-        """Evaluate facts for retirement; apply archival only when `dry_run=False`."""
         now = utc_now()
         candidates: List[ForgettingCandidate] = []
         retired_ids: List[str] = []

@@ -1,14 +1,6 @@
-"""Reversibility & Historical Memory Reconstruction (v2.md Section 7).
-
-Reversibility is implemented through compensating operations recorded as immutable
-`OPERATION_REVERTED` events—never by deleting historical records.
-"""
-
 from __future__ import annotations
-
 from datetime import datetime
 from typing import List, Optional
-
 from app.core.temporal import ensure_utc, is_valid_at
 from app.exceptions import NotFoundError, ReversibilityError
 from app.graph.repositories import GraphRepository, canonicalize_name
@@ -25,13 +17,10 @@ from app.schemas.timeline import (
 
 
 class ReversibilityService:
-    """Executes compensating reversals and point-in-time historical reconstructions."""
-
     def __init__(self, repo: GraphRepository) -> None:
         self.repo = repo
 
     def revert_event(self, request: RevertRequest) -> RevertResponse:
-        """Compensate for a previously committed reversible event without deleting history."""
         target = self.repo.get_event(request.event_id)
         if target is None:
             raise NotFoundError("Event", request.event_id)

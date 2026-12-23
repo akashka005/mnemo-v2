@@ -1,9 +1,5 @@
-"""Conflict Quarantine and Resolution workflow (v2.md Section 6)."""
-
 from __future__ import annotations
-
 from typing import List
-
 from app.core.confidence import penalize_confidence_for_conflict
 from app.core.temporal import close_validity_interval
 from app.exceptions import ConflictResolutionError, NotFoundError
@@ -25,8 +21,6 @@ from app.schemas.timeline import EventRecord
 
 
 class QuarantineService:
-    """Manages quarantined conflicts and executes auditable human/automated resolutions."""
-
     def __init__(self, repo: GraphRepository) -> None:
         self.repo = repo
 
@@ -40,7 +34,6 @@ class QuarantineService:
         source_ids: List[str],
         incoming_evidence_strength: float,
     ) -> ConflictRecord:
-        """Create a persistent Conflict node and mark both competing facts as CONTESTED."""
         existing_fact.status = FactStatus.CONTESTED
         existing_fact.confidence = penalize_confidence_for_conflict(
             existing_fact.confidence, severity, incoming_evidence_strength
@@ -75,7 +68,6 @@ class QuarantineService:
         conflict_id: str,
         request: ConflictResolveRequest,
     ) -> ConflictResolveResponse:
-        """Resolve a quarantined conflict using one of the 5 v2.md outcomes."""
         conflict = self.repo.get_conflict(conflict_id)
         if conflict is None:
             raise NotFoundError("Conflict", conflict_id)

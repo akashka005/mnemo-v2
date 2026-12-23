@@ -1,7 +1,4 @@
-"""Bitemporal knowledge engine: valid time vs. transaction time management."""
-
 from __future__ import annotations
-
 import re
 from datetime import datetime, timezone
 from typing import Optional
@@ -83,12 +80,6 @@ def is_valid_at(
     *,
     timeline: str = "valid",
 ) -> bool:
-    """Evaluate whether `fact` holds at timestamp `as_of` under the chosen timeline.
-
-    - `valid`: checks `[valid_from, valid_until)` (world time)
-    - `transaction`: checks `recorded_at <= as_of` (system knowledge time)
-    - `bitemporal`: requires both valid time AND transaction time constraints
-    """
     target = ensure_utc(as_of)
     valid_from = ensure_utc(fact.valid_from)
     valid_until = ensure_utc(fact.valid_until) if fact.valid_until else None
@@ -105,7 +96,6 @@ def is_valid_at(
 
 
 def temporal_relevance_score(fact: FactRecord, as_of: Optional[datetime] = None) -> float:
-    """Compute a [0, 1] temporal relevance weight for retrieval ranking."""
     target = ensure_utc(as_of) if as_of else utc_now()
     if is_valid_at(fact, target, timeline="valid"):
         if fact.status == FactStatus.ACTIVE:
@@ -113,7 +103,6 @@ def temporal_relevance_score(fact: FactRecord, as_of: Optional[datetime] = None)
         if fact.status == FactStatus.CONTESTED:
             return 0.75
         return 0.65
-    # Historical / expired fact: small non-zero weight only when explicitly requested
     return 0.2
 
 
@@ -121,7 +110,6 @@ def is_temporally_newer(
     incoming_valid_from: datetime,
     existing_valid_from: datetime,
 ) -> bool:
-    """Return True if the incoming assertion's valid_from strictly post-dates the existing fact."""
     return ensure_utc(incoming_valid_from) > ensure_utc(existing_valid_from)
 
 
@@ -131,7 +119,6 @@ def close_validity_interval(
     new_fact_id: str,
     closed_at: Optional[datetime] = None,
 ) -> FactRecord:
-    """Close a superseded fact's validity interval without destroying its historical record."""
     close_ts = ensure_utc(closed_at) if closed_at else utc_now()
     if close_ts < ensure_utc(existing_fact.valid_from):
         close_ts = ensure_utc(existing_fact.valid_from)

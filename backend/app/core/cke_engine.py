@@ -1,24 +1,8 @@
-"""Cognitive Knowledge Evolution (CKE) Decision Engine (v2.md Section 2).
-
-Evaluates incoming structured facts against existing graph knowledge and assigns one of
-the four explicit evolution states:
-- NOVEL: No sufficiently equivalent knowledge exists in memory.
-- REINFORCING: Incoming evidence agrees with an existing fact.
-- SUPERSEDING: Strong evidence (and/or temporal progression with sufficient authority)
-  establishes that an existing fact is outdated or no longer valid.
-- CONTESTED: Incoming information contradicts existing knowledge, but evidence is weak,
-  ambiguous, or tied -> preserve both claims and quarantine for review.
-
-By design (v2.md Section 10), this engine is completely independent of any LLM provider.
-"""
-
 from __future__ import annotations
-
 import re
 from dataclasses import dataclass
 from datetime import datetime
 from typing import List, Optional, Tuple
-
 from app.config import Settings
 from app.core.confidence import compute_evidence_strength, is_independent_evidence
 from app.core.temporal import ensure_utc, is_temporally_newer
@@ -33,9 +17,7 @@ from app.schemas.source import SourceRecord
 def _tokenize(text: str) -> set[str]:
     return set(re.findall(r"[a-z0-9]+", text.lower()))
 
-
 def lexical_similarity(a: str, b: str) -> float:
-    """Compute Jaccard token similarity in [0, 1] as a fast deterministic semantic proxy."""
     ta = _tokenize(a)
     tb = _tokenize(b)
     if not ta and not tb:
@@ -46,7 +28,6 @@ def lexical_similarity(a: str, b: str) -> float:
 
 
 def cosine_similarity(v1: List[float], v2: List[float]) -> float:
-    """Compute cosine similarity between two equal-length vectors."""
     if not v1 or not v2 or len(v1) != len(v2):
         return 0.0
     dot = sum(x * y for x, y in zip(v1, v2))
@@ -58,17 +39,12 @@ def cosine_similarity(v1: List[float], v2: List[float]) -> float:
 
 
 def objects_agree(existing_obj: str, incoming_obj: str) -> Tuple[bool, float]:
-    """Determine whether two fact objects are logically compatible or contradictory.
-
-    Returns (agrees: bool, contradiction_severity: float in [0, 1]).
-    """
     norm_a = canonicalize_name(existing_obj)
     norm_b = canonicalize_name(incoming_obj)
 
     if norm_a == norm_b:
         return True, 0.0
 
-    # Check direct negation cues
     neg_prefixes = ("not ", "no longer ", "never ")
     a_neg = norm_a.startswith(neg_prefixes)
     b_neg = norm_b.startswith(neg_prefixes)
@@ -76,24 +52,17 @@ def objects_agree(existing_obj: str, incoming_obj: str) -> Tuple[bool, float]:
         return False, 0.95
 
     sim = lexical_similarity(norm_a, norm_b)
-    # High token overlap (e.g., "London, UK" vs "London") -> compatible / equivalent
     if sim >= 0.75 or (norm_a in norm_b and len(norm_a) >= 4) or (norm_b in norm_a and len(norm_b) >= 4):
         return True, 0.0
-
-    # Numeric conflict check (different numbers for same predicate)
     nums_a = re.findall(r"\d+(?:\.\d+)?", norm_a)
     nums_b = re.findall(r"\d+(?:\.\d+)?", norm_b)
     if nums_a and nums_b and nums_a != nums_b:
         return False, 0.85
-
-    # Distinct categorical values for same (subject, predicate)
     return False, round(max(0.65, 1.0 - sim), 4)
 
 
 @dataclass
 class CKEDecisionOutput:
-    """Structured output returned by `CKEEngine.evaluate`."""
-
     decision: DecisionRecord
     target_fact: Optional[FactRecord] = None
     is_independent: bool = True
@@ -101,8 +70,6 @@ class CKEDecisionOutput:
 
 
 class CKEEngine:
-    """Deterministic, rule-validated Cognitive Knowledge Evolution engine."""
-
     def __init__(self, settings: Optional[Settings] = None) -> None:
         self.settings = settings or Settings()
 
@@ -116,7 +83,6 @@ class CKEEngine:
         ablation: Optional[AblationConfig] = None,
         llm_hint: Optional[str] = None,
     ) -> CKEDecisionOutput:
-        """Classify an incoming fact candidate against relevant existing facts."""
         ablation = ablation or AblationConfig()
         incoming_valid_from = ensure_utc(candidate.valid_from) if candidate.valid_from else utc_now()
         incoming_strength = (
@@ -125,7 +91,6 @@ class CKEEngine:
             else 0.7
         )
 
-        # Ablation: CKE disabled -> naive append-only (always NOVEL)
         if not ablation.enable_cke:
             decision = DecisionRecord(
                 incoming_fact_summary=candidate.render_statement(),
@@ -148,12 +113,9 @@ class CKEEngine:
                 incoming_evidence_strength=incoming_strength,
             )
 
-        # Step 1: Select best matching existing fact on same (subject, predicate) or high semantic overlap
         best_match, sem_sim, entity_match, pred_match = self._find_best_match(
             candidate, existing_facts, candidate_embedding
         )
-
-        # No equivalent or competing knowledge -> NOVEL
         if best_match is None:
             decision = DecisionRecord(
                 incoming_fact_summary=candidate.render_statement(),
@@ -188,8 +150,6 @@ class CKEEngine:
                 is_independent=True,
                 incoming_evidence_strength=incoming_strength,
             )
-
-        # Step 2: Check agreement vs contradiction
         agrees, contradiction_severity = objects_agree(best_match.object, candidate.object)
         independent = is_independent_evidence(best_match, incoming_source)
         is_duplicate = incoming_source.source_id in best_match.source_ids or not independent
@@ -215,8 +175,6 @@ class CKEEngine:
             temporal_supersedes=temporally_newer,
             existing_confidence=best_match.confidence,
         )
-
-        # Case A: Incoming evidence agrees with existing fact -> REINFORCING
         if agrees:
             rationale = (
                 f"Incoming claim agrees with existing fact {best_match.fact_id} "
@@ -244,9 +202,6 @@ class CKEEngine:
                 is_independent=independent,
                 incoming_evidence_strength=incoming_strength,
             )
-
-        # Case B: Contradiction detected -> decide between SUPERSEDING vs CONTESTED
-        # Principle (v2.md Section 2): Newer information must NOT automatically be treated as more accurate.
         evidence_margin = incoming_strength - existing_strength
         strong_authority_override = (
             incoming_source.is_authoritative
@@ -270,7 +225,6 @@ class CKEEngine:
             or temporal_with_strong_evidence
         )
 
-        # Respect explicit weak-evidence guard: never supersede if incoming source has low reliability (<0.55)
         if ablation.enable_quarantine and incoming_source.reliability_score < 0.55:
             should_supersede = False
 
@@ -311,7 +265,6 @@ class CKEEngine:
                 incoming_evidence_strength=incoming_strength,
             )
 
-        # Otherwise -> CONTESTED (quarantine both claims)
         rationale = (
             f"Incoming assertion contradicts {best_match.fact_id} ('{best_match.object}' vs. "
             f"'{candidate.object}'), but incoming evidence ({incoming_strength:.2f}) does not "
@@ -346,7 +299,6 @@ class CKEEngine:
         existing_facts: List[FactRecord],
         candidate_embedding: Optional[List[float]],
     ) -> Tuple[Optional[FactRecord], float, bool, bool]:
-        """Locate the most relevant existing fact for CKE comparison."""
         cand_subj = canonicalize_name(candidate.subject)
         cand_pred = canonicalize_name(candidate.predicate)
         cand_stmt = candidate.render_statement()
@@ -369,7 +321,6 @@ class CKEEngine:
             sem_sim = max(vec_sim, lex_sim)
 
             if ent_match and pred_match:
-                # Exact structural slot match always qualifies for CKE evaluation
                 score = 1.0 + sem_sim
             elif sem_sim >= self.settings.cke_semantic_match_threshold and ent_match:
                 score = sem_sim
